@@ -176,7 +176,7 @@
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const {years,periods,makeup,school,national}=JSON.parse($('dates').textContent);
+const {years,periods,makeup:allMakeup,school,national}=JSON.parse($('dates').textContent);
 // Derive the civil date in China, regardless of the visitor's time zone.
 const beijingDate=()=>new Date(Date.now()+8*3600000).toISOString().slice(0,10);
 const today=beijingDate();
@@ -191,6 +191,7 @@ const pad=n=>String(n).padStart(2,'0');
 const dateKey=(y,m,d)=>y+'-'+pad(m)+'-'+pad(d);
 const inYear=(p,y)=>parts(p.start)[0]<=y&&parts(p.end)[0]>=y;
 const onDay=iso=>periods.filter(p=>p.start<=iso&&iso<=p.end);
+const makeup=allMakeup.filter(iso=>!onDay(iso).some(p=>p.school));
 const el=(tag,cls,text)=>{
   const node=document.createElement(tag);
   if(cls)node.className=cls;
@@ -247,11 +248,7 @@ function item(box,iso,title,range,badge,current){
   info.append(el('strong','',title));
   if(range)info.append(el('span','dates',range));
   row.append(info);
-  if(badge){
-    const tag=el('span','tag',badge);
-    if(!range&&onDay(iso).some(p=>p.school))tag.dataset.kind='school';
-    row.append(tag);
-  }
+  if(badge)row.append(el('span','tag',badge));
   row.title='在月历中查看'+title;
   row.onclick=()=>navigate(iso<dateKey(year,1,1)?dateKey(year,1,1):iso);
   box.append(row);
@@ -264,10 +261,7 @@ function renderList(){
   const work=card('makeup','调休上班日');
   for(const p of spans)item(p.school?vacations:holidays,p.start,p.name,dateRange(p,year),
     p.days+' 天',p.start<=today&&today<=p.end);
-  for(const d of days){
-    const vacation=onDay(d).find(p=>p.school);
-    item(work,d,dateText(d,year),'',vacation?vacation.name+'期间':'',d===today);
-  }
+  for(const d of days)item(work,d,dateText(d,year),'','',d===today);
   if(!national.includes(year)){
     holidays.append(el('p','note','放假日期待公布。'));
     work.append(el('p','note','调休日期待公布。'));
