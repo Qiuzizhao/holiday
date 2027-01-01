@@ -1,6 +1,6 @@
 # 放假指南
 
-[打开放假指南](https://qiuzizhao.github.io/shenzhen-school-calendar/) · [查看 2027 年月历](https://qiuzizhao.github.io/shenzhen-school-calendar/#2027-months)
+[打开放假指南](https://qiuzizhao.github.io/holiday/) · [查看 2027 年月历](https://qiuzizhao.github.io/holiday/#2027-months)
 
 查看深圳小学和初中的寒暑假、法定假期、调休上班日和假期倒计时。
 
