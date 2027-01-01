@@ -308,7 +308,7 @@ function navigate(target,push=true){
   if(!monthly&&!$('schedule').hidden&&$('schedule').childElementCount)listPosition=window.scrollY;
   year=match&&years.includes(Number(match[1]))?Number(match[1]):currentYear;
   summary();
-  monthly=!!match?.[2]||(!target&&mobile.matches);
+  monthly=!!match?.[2];
   const iso=monthly&&target.length===10&&target.startsWith(year+'-')&&Number.isFinite(time(target))&&new Date(time(target)).toISOString().slice(0,10)===target?target:null;
   if(push)history.pushState(null,'','#'+target);
   $('year-label').textContent=year+' 年';$('year').value=String(year);
