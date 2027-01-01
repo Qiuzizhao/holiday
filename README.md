@@ -1,6 +1,6 @@
-# 深圳校历
+# 放假指南
 
-[打开校历](https://qiuzizhao.github.io/shenzhen-school-calendar/) · [查看 2027 年月历](https://qiuzizhao.github.io/shenzhen-school-calendar/#2027-months)
+[打开放假指南](https://qiuzizhao.github.io/shenzhen-school-calendar/) · [查看 2027 年月历](https://qiuzizhao.github.io/shenzhen-school-calendar/#2027-months)
 
 查看深圳小学和初中的寒暑假、法定假期、调休上班日和假期倒计时。
 
@@ -16,7 +16,7 @@
 python3 -m http.server 8000 --directory docs --bind 127.0.0.1
 ```
 
-浏览器打开 [本地校历](http://127.0.0.1:8000/)。
+浏览器打开 [本地预览](http://127.0.0.1:8000/)。
 
 ## 日期来源与更新
 
