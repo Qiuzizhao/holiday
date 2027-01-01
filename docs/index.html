@@ -10,40 +10,37 @@
 <meta name="theme-color" content="#f6f8f8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='3' width='30' height='28' rx='7' fill='%23087a70'/%3E%3Cpath stroke='white' stroke-width='2.5' d='M7 12h18M10 1v6M22 1v6'/%3E%3Ccircle fill='%23ffcf76' cx='17' cy='21' r='5'/%3E%3C/svg%3E">
 <style>
-:root{--ink:#162f37;--muted:#5b7078;--edge:#e1e8e8;--green:#087367;--paper:#f6f8f8;--base:#fff;font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+:root{--toolbar:72px;--ink:#162f37;--muted:#5b7078;--edge:#e1e8e8;--green:#087367;--paper:#f6f8f8;--base:#fff;font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
 *{box-sizing:border-box}body,h1,h2,p{margin:0}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}button{border:0;background:none;padding:0}button:disabled{color:#b6c4c7;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #419cdb;outline-offset:2px}
 [hidden]{display:none!important}.wrap{padding-bottom:16px;max-width:1160px;width:92%;margin:auto}svg.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .flex,.tag,.intro,.title,.mode,.switcher,.daybar,.legend,.line,.yearbox{display:flex;align-items:center}
 .intro{gap:20px;flex-wrap:wrap}.title{gap:8px}.brand{width:26px;height:28px}.title h1{font-size:19px;letter-spacing:.02em;font-weight:700}
 .eyebrow span:empty{display:none}
 .switcher button:not(:disabled):hover,.yearbox:hover,.select-month:hover{background:#e3f2ee;color:var(--green)}
-.banner{position:relative;isolation:isolate;overflow:hidden;margin:26px 0 24px;background:linear-gradient(112deg,#e6f6f0 10%,#dff3f1 45%,#ceecf7);border-radius:22px;min-height:190px;display:flex;align-items:center}
+.banner{position:relative;isolation:isolate;overflow:hidden;margin:22px 0 0;background:linear-gradient(112deg,#e6f6f0 10%,#dff3f1 45%,#ceecf7);border-radius:22px;min-height:190px;display:flex;align-items:center}
 .banner>.art{position:absolute;right:0;bottom:0;width:72%;height:100%;z-index:-2}.banner:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#e6f6f0 19%,#e6f6f000 57%);z-index:-1}
 .caption{padding:25px 3.6% 28px}.eyebrow{display:flex;align-items:center;gap:9px;color:#31625d;font-weight:550;font-size:14px}
 #occasion:not(:empty){background:#fff9;border-radius:7px;padding:2px 9px;color:#11695e;font-size:13px}
 #count{margin:10px 0 6px;font-size:clamp(25px,2.8vw,35px);font-weight:720;line-height:1.3;letter-spacing:.015em;color:#103d39}
 #count b{font-size:1.44em;line-height:1;margin:0 .17em;color:var(--green);letter-spacing:-.03em;vertical-align:-.035em}
-#period{color:#375f60;font-size:15px}.toolbar{justify-content:space-between;gap:16px;margin:0 0 20px}.switcher,.mode{gap:4px}.switcher button,.yearbox,.select-month{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:9px}.yearbox,.select-month{width:auto;gap:7px;position:relative;font-size:22px;font-weight:720;padding:0 6px}.yearbox .icon,.select-month .icon{width:15px}
-select{position:absolute;inset:0;width:100%;height:100%;opacity:0}.yearbox:focus-within,.select-month:focus-within{outline:2px solid var(--green)}#now{width:auto;padding:0 14px;margin-left:7px;font-weight:550;font-size:14px;background:white;border:1px solid #d9e4e3;color:var(--green)}
+#period{color:#375f60;font-size:15px}.toolbar{justify-content:space-between;gap:16px;position:sticky;top:0;z-index:4;height:var(--toolbar);background:var(--paper)}.switcher,.mode{gap:4px}.switcher button,.yearbox,.select-month{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:9px}.yearbox,.select-month{width:auto;gap:7px;position:relative;font-size:22px;font-weight:720;padding:0 6px}.yearbox .icon,.select-month .icon{width:15px}
+select{position:absolute;inset:0;width:100%;height:100%;opacity:0}.yearbox:focus-within,.select-month:focus-within{outline:2px solid var(--green)}#now{width:auto;padding:0 14px;margin-left:7px;font-weight:550;font-size:14px;color:var(--green)}
 .mode{padding:4px;background:#e6edee;border-radius:12px}.mode button{display:flex;gap:8px;align-items:center;padding:9px 18px;border-radius:9px;color:#53676f;font-size:14px;font-weight:600}.mode button[aria-pressed=true]{background:white;color:var(--green);box-shadow:0 2px 5px #0c333316}.mode button:hover{color:var(--green)}
 #warning{background:#fff2db;color:#80521f;border-radius:10px;padding:10px 16px;margin-bottom:16px;font-size:14px}
 [data-kind=holiday]{--fg:#bd4748;--wash:#fff0ec;--mark:#e36d63}
 [data-kind=school]{--fg:#087469;--wash:#e2f5ef;--mark:#19a492}
 [data-kind=makeup]{--fg:#94570f;--wash:#fff2d9;--mark:#e99b37}
 [data-kind=weekend]{--fg:#667788;--wash:#eef2f5;--mark:#98a8b5}
-.cards{display:grid;grid-template-columns:1.23fr 1fr;gap:20px;align-items:start}.panel{background:white;border:1px solid var(--edge);border-radius:18px;box-shadow:0 3px 8px #17393d03;overflow:hidden}.stack{display:grid;gap:18px}
-.panel h2{font-size:18px;padding:19px 24px 15px;display:flex;align-items:center;gap:10px;font-weight:700}
-.symbol{display:grid;place-items:center;background:var(--wash);color:var(--fg);width:33px;height:33px;border-radius:10px}.symbol .icon{width:20px;height:20px}
+.cards{display:grid;grid-template-columns:1.23fr 1fr;gap:20px;align-items:start}.panel{background:white;border:1px solid var(--edge);border-radius:18px;box-shadow:0 3px 8px #17393d03;overflow:hidden}.cards .panel{container-type:inline-size}.stack{display:grid;gap:18px}
+.panel h2{font-size:18px;padding:19px 24px 6px;display:flex;align-items:center;gap:10px;font-weight:700}
 .panel small{margin-left:auto;font-size:13px;font-weight:450;color:var(--muted)}
-.line{width:100%;gap:14px;position:relative;text-align:left;min-height:84px;padding:12px 23px}
+.line{width:100%;gap:14px;position:relative;text-align:left;min-height:74px;padding:12px 23px}
 .line+.line:before{content:"";position:absolute;top:0;left:24px;right:24px;height:1px;background:#edf0f0}
 .line:hover{background:#f8fbfb}.line:focus-visible{outline-offset:-4px}
 .line .info{display:grid;gap:4px;min-width:0}.info strong{font-size:16px;font-weight:650}.dates,.note{font-size:13px;color:var(--muted)}.note{padding:5px 24px 18px}
-.line .icon{color:#9eafb3;width:15px}.line:hover .icon{color:var(--green)}.info+.icon{margin-left:auto}
-.tag{margin-left:auto;background:var(--wash);color:var(--fg);font-size:13px;font-weight:650;padding:4px 10px;border-radius:8px;white-space:nowrap}
+@container (min-width:450px){.line:not([data-kind=makeup]) .info{grid-template-columns:118px auto;align-items:baseline}.line .dates{font-size:14px}}
+.tag{margin-left:auto;color:var(--fg);font-size:14px;font-weight:600;white-space:nowrap}
 .line[data-kind=makeup]{min-height:54px;padding-block:10px}.line[data-kind=makeup] strong{font-size:15px;font-weight:550}
-.stamp{display:grid;place-items:center;flex:none;background:#f6f8f9;color:#304a55;width:48px;height:55px;border-radius:11px;padding-bottom:3px;font-weight:700;font-size:20px;line-height:1.15}
-.stamp span{font-size:11px;color:#5b7078;margin-top:4px;font-weight:550}.current .stamp{color:white;background:var(--green)}.current .stamp span{color:#e0ffef}
 .current strong:after{display:inline-block;content:'今天';font-size:11px;color:var(--green);border:1px solid #abdad0;border-radius:6px;padding:0 6px;margin-left:9px;vertical-align:2px}
 .months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .month{padding:17px 18px 20px;scroll-margin-top:130px}.month h2{padding:0 4px 13px}.month h2 span{font-size:18px;letter-spacing:.025em}.month h2 small{max-width:75%;text-align:right;font-size:12px}
@@ -52,18 +49,16 @@ select{position:absolute;inset:0;width:100%;height:100%;opacity:0}.yearbox:focus
 .grid button:hover{box-shadow:inset 0 0 0 1px #678a8d}.grid button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #183a42;font-weight:750}
 .grid button[aria-current=date]{background:#066d64;color:white}.grid button i{width:6px;height:6px;position:absolute;right:3px;top:3px;background:var(--mark);border-radius:50%}
 .legend{font-size:13px;gap:8px 18px;flex-wrap:wrap;color:#486068;padding:2px 0 14px}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:10px;height:10px;background:var(--mark);border-radius:3px}
-.daybar{background:#173e43;color:white;border-radius:14px;gap:12px;padding:10px 16px 10px 20px;min-height:60px;box-shadow:0 5px 16px #173e4314;margin-bottom:18px;position:sticky;top:8px;z-index:2}
-#detail{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 18px;font-size:16px}.daybar #detail span{font-size:14px;color:#cdede6}
-.select-month{flex:none;margin-left:auto;font-size:14px;font-weight:500;background:#ffffff17;padding-inline:11px}
+.daybar{background:var(--paper);gap:12px;padding:0 0 12px;min-height:56px;position:sticky;top:var(--toolbar);z-index:2}
+#detail{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 18px;font-size:16px}.daybar #detail span{font-size:14px;color:var(--green)}
+.select-month{flex:none;margin-left:auto;font-size:14px;font-weight:500;background:white;padding-inline:11px}
 @media(min-width:691px){.banner>.art{mask-image:linear-gradient(90deg,transparent 7%,black 38%)}}
-#back-list{display:flex;gap:6px;align-items:center;font-size:14px;flex:none;padding:6px;margin-right:-4px}
-@media(max-width:1000px){.months{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:1.1fr 1fr;gap:14px}.line{padding-inline:16px;gap:10px}.panel h2{padding-inline:16px}.month h2{padding-inline:2px}.stamp{display:none}.banner>.art{width:70%}}
-@media(max-width:790px){.cards{grid-template-columns:1fr}.banner{min-height:165px}.line{min-height:78px}.stamp{display:grid}.banner>.art{width:65%}.caption{padding-left:4%}#period{font-size:13px}}
+@media(max-width:1000px){.months{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:1.1fr 1fr;gap:14px}.line{padding-inline:16px;gap:10px}.panel h2{padding-inline:16px}.month h2{padding-inline:2px}.banner>.art{width:70%}}
+@media(max-width:790px){.cards{grid-template-columns:1fr}.banner{min-height:165px}.line{min-height:78px}.banner>.art{width:65%}.caption{padding-left:4%}#period{font-size:13px}}
 @media screen and (max-width:690px){
  :root{--gutter:clamp(12px,4vw,20px);--toolbar:60px;-webkit-text-size-adjust:100%}
  body{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
  .wrap{width:auto;margin-inline:var(--gutter)}
- .wide,#prev,#next,#back-list,.stamp,.line .icon{display:none}
  .banner{margin:0 calc(-1 * var(--gutter));min-height:0;border-radius:0;align-items:start;background:linear-gradient(#e6f6f0,#d8f0f3)}
  .intro{gap:6px 12px;justify-content:space-between}
  .title{gap:6px}.brand{width:23px;height:25px}.title h1{font-size:17px}
@@ -73,19 +68,16 @@ select{position:absolute;inset:0;width:100%;height:100%;opacity:0}.yearbox:focus
  .eyebrow{font-size:13px;flex-wrap:wrap;gap:4px 6px}
  #count{margin:14px 0 4px;font-size:clamp(22px,6.4vw,28px);text-wrap:balance}
  #period{font-size:13px}
- .toolbar{position:sticky;top:0;z-index:4;height:var(--toolbar);margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter);gap:4px;background:var(--paper)}
+ .toolbar{margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter);gap:4px}
  .switcher{gap:5px}.yearbox{font-size:18px;gap:4px;padding:0;height:44px}
  #now{font-size:14px;border:none;background:none;margin:0;padding-inline:8px;min-height:44px}
  .mode{gap:0;padding:3px;border-radius:11px}
  .mode button{padding:0 12px;gap:5px;height:40px;font-size:14px}
- .mode .icon{width:16px;height:16px}
  .cards,.stack,.months{grid-template-columns:minmax(0,1fr);gap:14px}
  .panel{box-shadow:none;border:0;border-radius:14px}
  .panel h2{padding:16px 16px 6px;gap:8px;font-size:17px}.panel small{font-size:12px}
- .symbol{background:none;width:auto;height:22px}
  .line{min-height:69px;padding:11px 16px;gap:6px}
  .line+.line:before{left:16px;right:16px}.line .info{gap:3px}
- .line .tag{font-size:14px;padding:0;background:none;font-weight:600}
  .line[data-kind=makeup]{min-height:49px}
  .info strong,.line[data-kind=makeup] strong{font-size:16px}
  .dates{font-size:13px;text-wrap:balance}.note{padding:2px 16px 14px;font-size:12px}
@@ -93,34 +85,28 @@ select{position:absolute;inset:0;width:100%;height:100%;opacity:0}.yearbox:focus
  .month h2{padding:13px 5px 10px}.grid{gap:3px}.grid button{height:clamp(40px,11.5vw,52px);font-size:16px}
  .grid>span{font-size:13px}.legend{font-size:12px;justify-content:space-between;gap:6px;padding:0 1px 10px}
  .legend span{gap:4px}.legend i{width:8px;height:8px}
- .daybar{top:var(--toolbar);padding:0 0 10px;gap:6px;margin:0;background:var(--paper);box-shadow:none;color:var(--ink);border-radius:0;min-height:54px}
+ .daybar{padding-bottom:10px;gap:6px;min-height:54px}
  #detail{gap:1px 8px;font-size:15px}.daybar #detail span{font-size:14px;font-weight:550;color:var(--green)}
  .select-month{font-size:14px;height:44px;padding-inline:12px;gap:5px;color:var(--green);background:white}
 }
 @media screen and (max-width:365px){
- .mode .icon{display:none}.mode button{padding:0 13px}.line{padding-inline:12px}
+ .mode button{padding:0 13px}.line{padding-inline:12px}
  .yearbox{font-size:17px}.line .tag{font-size:13px}.dates{font-size:12px}
 }
 @media print{
  @page{size:A4 portrait;margin:10mm}
  :root{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
- .wrap{width:100%}.art,.banner:after,.eyebrow,#count,#period,.mode,.switcher button,.daybar,.line .icon,.yearbox .icon{display:none!important}
+ .wrap{width:100%}.art,.banner:after,.eyebrow,#count,#period,.mode,.switcher button,.daybar,.yearbox .icon{display:none!important}
  .banner,.toolbar{background:none;min-height:0;margin:0}.banner{float:left}.caption{padding:0}.yearbox{margin-left:auto}.toolbar{padding-bottom:12px}.months{grid-template-columns:repeat(3,1fr);gap:8px}
  .month{padding:8px}.month h2{padding:0 0 5px}.month h2 span{font-size:14px}.month h2 small{font-size:10px}
  .grid{gap:2px}.grid button{height:23px;font-size:12px;border-radius:5px}.grid>span{padding:0;font-size:10px}.panel{break-inside:avoid}
- .cards{grid-template-columns:1.1fr 1fr;gap:10px}.line{min-height:74px;padding-inline:10px}.line .info .dates{font-size:12px}.stamp{display:none}.note{font-size:12px;padding-inline:10px}
+ .cards{grid-template-columns:1.1fr 1fr;gap:10px}.line{min-height:74px;padding-inline:10px}.line .info .dates{font-size:12px}.note{font-size:12px;padding-inline:10px}
 }
 </style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
- <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></symbol>
- <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol>
- <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
  <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
- <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
- <symbol id="school" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v7"/></symbol>
- <symbol id="bag" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="13" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 4 20 0M12 12v4"/></symbol>
 </svg>
 <main class="wrap">
  <section class="banner" aria-label="近期假期">
@@ -168,14 +154,12 @@ select{position:absolute;inset:0;width:100%;height:100%;opacity:0}.yearbox:focus
  </section>
  <div class="toolbar flex">
   <div class="switcher">
-   <button id="prev" aria-label="上一年"><svg class="icon" style="transform:rotate(180deg)"><use href="#chevron"/></svg></button>
    <label class="yearbox"><span id="year-label"></span><svg class="icon"><use href="#down"/></svg><select aria-label="选择年份" id="year"></select></label>
-   <button id="next" aria-label="下一年"><svg class="icon"><use href="#chevron"/></svg></button>
    <button id="now">今天</button>
   </div>
   <div class="mode" role="group" aria-label="显示方式">
-   <button id="listing" aria-pressed="true"><svg class="icon"><use href="#list"/></svg><span><span class="wide">安排</span>清单</span></button>
-   <button id="monthly" aria-pressed="false"><svg class="icon"><use href="#grid"/></svg><span>月历<span class="wide">视图</span></span></button>
+   <button id="listing" aria-pressed="true">清单</button>
+   <button id="monthly" aria-pressed="false">月历</button>
   </div>
  </div>
  <p id="warning" role="status" hidden></p>
@@ -183,7 +167,6 @@ select{position:absolute;inset:0;width:100%;height:100%;opacity:0}.yearbox:focus
  <section id="calendar" hidden aria-label="全年月历">
   <div class="legend"><span data-kind="holiday"><i></i>法定节假日</span><span data-kind="school"><i></i>寒暑假</span><span data-kind="makeup"><i></i>调休上班</span><span data-kind="weekend"><i></i>周末</span></div>
   <div class="daybar"><p id="detail" aria-live="polite"></p><label class="select-month"><span id="month-label">跳至月份</span><svg class="icon"><use href="#down"/></svg><select id="month" aria-label="跳至月份"></select></label>
-    <button id="back-list" aria-label="返回安排清单"><svg class="icon"><use href="#list"/></svg>清单</button>
   </div>
   <div class="months" id="months"></div>
  </section>
@@ -214,12 +197,6 @@ const el=(tag,cls,text)=>{
   if(text!==undefined)node.textContent=text;
   return node;
 };
-function icon(id){
-  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
-  const use=document.createElementNS(svg.namespaceURI,'use');
-  use.setAttribute('href','#'+id);svg.setAttribute('class','icon');svg.setAttribute('aria-hidden','true');
-  svg.append(use);return svg;
-}
 function dateText(iso,y){
   const [year,m,d]=parts(iso);
   return (year===y?'':year+'年')+m+'月'+d+'日（周'+weekdays[weekday(iso)]+'）';
@@ -258,19 +235,14 @@ function summary(){
     $('period').textContent='下一次假期尚未公布';
   }
 }
-function card(kind,title,total,symbol){
-  const box=el('section','panel'),heading=el('h2'),badge=el('span','symbol');
-  box.dataset.kind=kind;badge.append(icon(symbol));heading.append(badge,title);
-  if(total)heading.append(el('small','',total));
+function card(kind,title){
+  const box=el('section','panel'),heading=el('h2','',title);
+  box.dataset.kind=kind;
   box.append(heading);return box;
 }
 function item(box,iso,title,range,badge,current){
   const row=el('button','line'+(current?' current':''));
   row.dataset.kind=box.dataset.kind;
-  if(range){
-    const [,m,d]=parts(iso),stamp=el('span','stamp');
-    stamp.setAttribute('aria-hidden','true');stamp.append(el('span','',m+'月'),pad(d));row.append(stamp);
-  }
   const info=el('span','info');
   info.append(el('strong','',title));
   if(range)info.append(el('span','dates',range));
@@ -280,16 +252,16 @@ function item(box,iso,title,range,badge,current){
     if(!range&&onDay(iso).some(p=>p.school))tag.dataset.kind='school';
     row.append(tag);
   }
-  row.append(icon('chevron'));row.title='在月历中查看'+title;
+  row.title='在月历中查看'+title;
   row.onclick=()=>navigate(iso<dateKey(year,1,1)?dateKey(year,1,1):iso);
   box.append(row);
 }
 function renderList(){
   const spans=periods.filter(p=>inYear(p,year));
   const days=makeup.filter(d=>parts(d)[0]===year);
-  const holidays=card('holiday','法定节假日','','sun');
-  const vacations=card('school','寒暑假','','school');
-  const work=card('makeup','调休上班日',national.includes(year)?days.length+' 天':'待公布','bag');
+  const holidays=card('holiday','法定节假日');
+  const vacations=card('school','寒暑假');
+  const work=card('makeup','调休上班日');
   for(const p of spans)item(p.school?vacations:holidays,p.start,p.name,dateRange(p,year),
     p.days+' 天',p.start<=today&&today<=p.end);
   for(const d of days){
@@ -358,11 +330,10 @@ function navigate(target,push=true){
   const iso=monthly&&target.length===10&&target.startsWith(year+'-')&&Number.isFinite(time(target))&&new Date(time(target)).toISOString().slice(0,10)===target?target:null;
   if(push)history.pushState(null,'','#'+target);
   $('year-label').textContent=year+' 年';$('year').value=String(year);
-  $('prev').disabled=year===years[0];$('next').disabled=year===years.at(-1);
   $('listing').setAttribute('aria-pressed',String(!monthly));$('monthly').setAttribute('aria-pressed',String(monthly));
   $('calendar').hidden=!monthly;$('schedule').hidden=monthly;
   const missing=[!national.includes(year)&&'法定节假日和调休',!school.includes(year)&&'深圳寒暑假'].filter(Boolean);
-  $('warning').hidden=!missing.length;$('warning').textContent=missing.join('、')+'日期待公布。';
+  $('warning').hidden=!monthly||!missing.length;$('warning').textContent=missing.join('、')+'日期待公布。';
   if(monthly){
     renderMonths();
     selectDate(iso||(year===currentYear?today:dateKey(year,1,1)),!!iso);
@@ -375,11 +346,8 @@ function chooseYear(y){
 }
 $('year').replaceChildren(...years.map(y=>new Option(y+' 年',y)));
 $('year').onchange=e=>chooseYear(Number(e.target.value));
-$('prev').onclick=()=>chooseYear(years[years.indexOf(year)-1]);
-$('next').onclick=()=>chooseYear(years[years.indexOf(year)+1]);
 $('now').onclick=()=>navigate(today);
 $('listing').onclick=()=>{if(monthly){navigate(String(year));window.scrollTo(0,0);}};
-$('back-list').onclick=()=>{navigate(String(year));$('listing').focus({preventScroll:true});window.scrollTo(0,0);};
 $('monthly').onclick=()=>{
   if(monthly)return;
   const jumpToCurrent=mobile.matches&&year===currentYear&&parts(today)[1]!==1;
