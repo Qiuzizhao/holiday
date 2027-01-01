@@ -20,6 +20,16 @@ class CalendarTests(unittest.TestCase):
         for text in ('<footer', '国务院办公厅放假安排', '寒暑假日期适用于', '打印', '分享', 'navigator.clipboard', '义务教育阶段', '<script src=', 'fetch(', '__CALENDAR_DATES__', 'https://', '/api/'):
             self.assertNotIn(text, self.html)
 
+    def test_exclude_2026_on_sync(self):
+        self.assertNotIn('2026', self.html)
+        sample = copy.deepcopy(self.data)
+        for field in ('school', 'national', 'years'):
+            sample[field].append(2026)
+        sample['makeup'].append('2026-01-04')
+        sample['periods'].append(dict(name='元旦', start='2026-01-01', end='2026-01-03',
+                                      days=3, school=False, provisional=False))
+        self.assertEqual(update(self.html, sample), self.html)
+
     def test_ignore_unrelated_fields(self):
         self.data['today'] = '2000-01-01'
         self.data['periods'][0]['extra'] = '</script>'

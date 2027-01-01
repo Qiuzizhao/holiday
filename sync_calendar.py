@@ -8,6 +8,7 @@ import re
 SOURCE = 'https://schoolagent.qiuzizhao.com/calendar'
 PAGE = Path(__file__).parent / 'docs' / 'index.html'
 MARKER = '<script id="dates" type="application/json">'
+FIRST_YEAR = 2027
 NAMES = {'元旦', '春节', '清明节', '劳动节', '端午节', '中秋节', '国庆节'}
 VACATIONS = {'寒假', '暑假'}
 
@@ -32,15 +33,19 @@ def sanitize(raw):
         values = raw[field]
         if not values or not all(type(y) is int and 2000 <= y < 2100 for y in values):
             raise ValueError('invalid calendar years')
-        result[field] = sorted(set(values))
+        result[field] = sorted(y for y in set(values) if y >= FIRST_YEAR)
+        if not result[field]:
+            raise ValueError('no supported calendar years')
     result['years'] = sorted(set(result['school'] + result['national']))
-    shifts = [day(s) for s in raw['makeup']]
+    shifts = [d for d in map(day, raw['makeup']) if d.year >= FIRST_YEAR]
     if len(set(shifts)) != len(shifts) or any(d.year not in result['national'] or d.weekday() < 5 for d in shifts):
         raise ValueError('invalid make-up dates')
     result['makeup'] = sorted(d.isoformat() for d in shifts)
     spans, seen, last = [], {}, {}
     for item in sorted(raw['periods'], key=lambda p: p['start']):
         start, end = day(item['start']), day(item['end'])
+        if end.year < FIRST_YEAR:
+            continue
         name, provisional = item['name'], item['provisional']
         school = name in VACATIONS
         category = 'school' if school else 'national'
