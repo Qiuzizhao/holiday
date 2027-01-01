@@ -31,16 +31,15 @@
 [data-kind=school]{--fg:#087469;--wash:#e2f5ef;--mark:#19a492}
 [data-kind=makeup]{--fg:#94570f;--wash:#fff2d9;--mark:#e99b37}
 [data-kind=weekend]{--fg:#667788;--wash:#eef2f5;--mark:#98a8b5}
-.cards{display:grid;grid-template-columns:1.23fr 1fr;gap:20px;align-items:start}.panel{background:white;border:1px solid var(--edge);border-radius:18px;box-shadow:0 3px 8px #17393d03;overflow:hidden}.cards .panel{container-type:inline-size}.stack{display:grid;gap:18px}
+.panel{background:white;border:1px solid var(--edge);border-radius:18px;box-shadow:0 3px 8px #17393d03;overflow:hidden}#schedule{container-type:inline-size}
 .panel h2{font-size:18px;padding:19px 24px 6px;display:flex;align-items:center;gap:10px;font-weight:700}
 .panel small{margin-left:auto;font-size:13px;font-weight:450;color:var(--muted)}
-.line{width:100%;gap:14px;position:relative;text-align:left;min-height:74px;padding:12px 23px}
+.line{width:100%;gap:14px;position:relative;text-align:left;min-height:60px;padding:12px 23px}
 .line+.line:before{content:"";position:absolute;top:0;left:24px;right:24px;height:1px;background:#edf0f0}
 .line:hover{background:#f8fbfb}.line:focus-visible{outline-offset:-4px}
-.line .info{display:grid;gap:4px;min-width:0}.info strong{font-size:16px;font-weight:650}.dates,.note{font-size:13px;color:var(--muted)}.note{padding:5px 24px 18px}
-@container (min-width:450px){.line:not([data-kind=makeup]) .info{grid-template-columns:118px auto;align-items:baseline}.line .dates{font-size:14px}}
+.line .info{display:grid;gap:4px;min-width:0}.info strong{font-size:16px;font-weight:650}.dates{font-size:13px;color:var(--muted)}
+@container (min-width:450px){.line .info{grid-template-columns:clamp(118px,23cqw,300px) auto;align-items:baseline}.line .dates{font-size:14px}}
 .tag{margin-left:auto;color:var(--fg);font-size:14px;font-weight:600;white-space:nowrap}
-.line[data-kind=makeup]{min-height:54px;padding-block:10px}.line[data-kind=makeup] strong{font-size:15px;font-weight:550}
 .current strong:after{display:inline-block;content:'今天';font-size:11px;color:var(--green);border:1px solid #abdad0;border-radius:6px;padding:0 6px;margin-left:9px;vertical-align:2px}
 .months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .month{padding:17px 18px 20px;scroll-margin-top:130px}.month h2{padding:0 4px 13px}.month h2 span{font-size:18px;letter-spacing:.025em}.month h2 small{max-width:75%;text-align:right;font-size:12px}
@@ -53,8 +52,8 @@
 #detail{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 18px;font-size:16px}.daybar #detail span{font-size:14px;color:var(--green)}
 .month-nav{display:flex;align-items:center;margin-left:auto;flex:none}.step,.day-label{display:none}.select-month{flex:none;font-size:14px;font-weight:500;background:white;padding-inline:11px}
 @media(min-width:691px){.banner>.art{mask-image:linear-gradient(90deg,transparent 7%,black 38%)}}
-@media(max-width:1000px){.months{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:1.1fr 1fr;gap:14px}.line{padding-inline:16px;gap:10px}.panel h2{padding-inline:16px}.month h2{padding-inline:2px}.banner>.art{width:70%}}
-@media(max-width:790px){.cards{grid-template-columns:1fr}.banner{min-height:165px}.line{min-height:78px}.banner>.art{width:65%}.caption{padding-left:4%}#period{font-size:13px}}
+@media(max-width:1000px){.months{grid-template-columns:repeat(2,minmax(0,1fr))}.line{padding-inline:16px;gap:10px}.panel h2{padding-inline:16px}.month h2{padding-inline:2px}.banner>.art{width:70%}}
+@media(max-width:790px){.banner{min-height:165px}.banner>.art{width:65%}.caption{padding-left:4%}#period{font-size:13px}}
 @media screen and (max-width:690px), screen and (max-width:960px) and (max-height:500px){
  :root{--gutter:clamp(12px,4vw,20px);--toolbar:60px;-webkit-text-size-adjust:100%}
  body{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -77,14 +76,13 @@
  #now{font-size:14px;border:none;background:none;margin:0;padding-inline:8px;min-height:44px}
  .mode{gap:0;padding:3px;border-radius:11px}
  .mode button{padding:0 clamp(12px,4vw,22px);height:44px;font-size:15px}
- .cards,.stack,.months{grid-template-columns:minmax(0,1fr);gap:14px}
+ .months{grid-template-columns:minmax(0,1fr);gap:14px}
  .panel{box-shadow:none;border:0;border-radius:14px}
  .panel h2{padding:16px 16px 6px;gap:8px;font-size:17px}.panel small{font-size:12px}
  .line{min-height:62px;padding:8px 16px;gap:6px}
  .line+.line:before{left:16px;right:16px}.line .info{gap:1px}
- .line[data-kind=makeup]{min-height:49px}
- .info strong,.line[data-kind=makeup] strong{font-size:16px}
- .dates{font-size:clamp(13px,3.6vw,15px);text-wrap:balance}.note{padding:2px 16px 14px;font-size:12px}
+
+ .dates{font-size:clamp(13px,3.6vw,15px);text-wrap:balance}
  .month:not(.active){display:none}
  .months{touch-action:pan-y pinch-zoom}
  .month{padding:0 7px 12px;border-radius:0 0 16px 16px}
@@ -130,7 +128,7 @@
  .banner,.toolbar{background:none;min-height:0;margin:0}.banner{float:left}.caption{padding:0}.yearbox{margin-left:auto}.toolbar{padding-bottom:12px}.months{grid-template-columns:repeat(3,1fr);gap:8px}
  .month{padding:8px}.month h2{padding:0 0 5px}.month h2 span{font-size:14px}.month h2 small{font-size:10px}
  .grid{gap:2px}.grid button{height:23px;font-size:12px;border-radius:5px}.grid>span{padding:0;font-size:10px}.panel{break-inside:avoid}
- .cards{grid-template-columns:1.1fr 1fr;gap:10px}.line{min-height:74px;padding-inline:10px}.line .info .dates{font-size:13px}.note{font-size:12px;padding-inline:10px}
+ .line{min-height:74px;padding-inline:10px}.line .info .dates{font-size:13px}
 }
 </style>
 </head>
@@ -193,7 +191,7 @@
   </div>
  </div>
  <p id="warning" role="status" hidden></p>
- <div id="schedule" class="cards"></div>
+ <section id="schedule" class="panel" aria-label="假期清单"></section>
  <section id="calendar" hidden aria-label="全年月历">
   <div class="legend"><span data-kind="holiday"><i></i>法定节假日</span><span data-kind="school"><i></i>寒暑假</span><span data-kind="makeup"><i></i>调休上班</span><span data-kind="weekend"><i></i>周末</span></div>
   <div class="daybar"><p id="detail" aria-live="polite"></p><div class="month-nav">
@@ -270,39 +268,22 @@ function summary(){
     $('period').textContent='下一次假期尚未公布';
   }
 }
-function card(kind,title){
-  const box=el('section','panel'),heading=el('h2','',title);
-  box.dataset.kind=kind;
-  box.append(heading);return box;
-}
-function item(box,iso,title,range,badge,current){
-  const row=el('button','line'+(current?' current':''));
-  row.dataset.kind=box.dataset.kind;
-  const info=el('span','info');
-  info.append(el('strong','',title));
-  if(range)info.append(el('span','dates',range));
-  row.append(info);
-  if(badge)row.append(el('span','tag',badge));
-  row.title='在月历中查看'+title;
-  row.onclick=()=>navigate(iso<dateKey(year,1,1)?dateKey(year,1,1):iso);
-  box.append(row);
-}
 function renderList(){
-  const spans=periods.filter(p=>inYear(p,year));
-  const days=makeup.filter(d=>parts(d)[0]===year);
-  const holidays=card('holiday','法定节假日');
-  const vacations=card('school','寒暑假');
-  const work=card('makeup','调休上班日');
-  for(const p of spans)item(p.school?vacations:holidays,p.start,p.name,dateRange(p,year),
-    p.days+' 天',p.start<=today&&today<=p.end);
-  for(const d of days)item(work,d,dateText(d,year),'','',d===today);
-  if(!national.includes(year)){
-    holidays.append(el('p','note','放假日期待公布。'));
-    work.append(el('p','note','调休日期待公布。'));
+  const list=$('schedule');
+  list.replaceChildren();
+  const first=dateKey(year,1,1);
+  for(const p of periods){
+    if(!inYear(p,year))continue;
+    const current=p.start<=today&&today<=p.end;
+    const row=el('button','line'+(current?' current':''));
+    row.dataset.kind=p.school?'school':'holiday';
+    const info=el('span','info');
+    info.append(el('strong','',p.name),el('span','dates',dateRange(p,year)));
+    row.append(info,el('span','tag',p.days+' 天'));
+    row.title='在月历中查看'+p.name;
+    row.onclick=()=>navigate(p.start<first?first:p.start);
+    list.append(row);
   }
-  if(!school.includes(year))vacations.append(el('p','note','寒暑假日期待公布。'));
-  const side=el('div','stack');side.append(vacations,work);
-  $('schedule').replaceChildren(holidays,side);
 }
 function describe(iso){
   const spans=onDay(iso),names=spans.map(label),kinds=spans.map(p=>p.school?'school':'holiday');
@@ -378,8 +359,8 @@ function navigate(target,push=true){
   $('year-label').textContent=year+' 年';$('year').value=String(year);
   $('listing').setAttribute('aria-pressed',String(!monthly));$('monthly').setAttribute('aria-pressed',String(monthly));
   $('calendar').hidden=!monthly;$('schedule').hidden=monthly;
-  const missing=[!national.includes(year)&&'法定节假日和调休',!school.includes(year)&&'深圳寒暑假'].filter(Boolean);
-  $('warning').hidden=!monthly||!missing.length;$('warning').textContent=missing.join('、')+'日期待公布。';
+  const missing=[!national.includes(year)&&(monthly?'法定节假日和调休':'法定节假日'),!school.includes(year)&&'深圳寒暑假'].filter(Boolean);
+  $('warning').hidden=!missing.length;$('warning').textContent=missing.join('、')+'日期待公布。';
   if(monthly){
     if($('months').dataset.year!==String(year)){
       renderMonths();
