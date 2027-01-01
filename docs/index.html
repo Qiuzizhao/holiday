@@ -5,8 +5,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>深圳校历 · 义务教育阶段</title>
-<meta name="description" content="按年查看深圳义务教育寒暑假、法定节假日和调休上班日，支持安排清单和月历视图。">
+<title>深圳校历</title>
+<meta name="description" content="查深圳小学、初中的寒暑假、法定节假日和调休上班日。">
 <meta name="theme-color" content="#f6f8f8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='3' width='30' height='28' rx='7' fill='%23087a70'/%3E%3Cpath stroke='white' stroke-width='2.5' d='M7 12h18M10 1v6M22 1v6'/%3E%3Ccircle fill='%23ffcf76' cx='17' cy='21' r='5'/%3E%3C/svg%3E">
 <style>
@@ -14,7 +14,7 @@
 *{box-sizing:border-box}body,h1,h2,p{margin:0}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}button{border:0;background:none;padding:0}button:disabled{color:#b6c4c7;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #419cdb;outline-offset:2px}
 [hidden]{display:none!important}.wrap{max-width:1160px;width:92%;margin:auto}svg.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .flex,.tool,.tag,.head,.title,.action,.mode,.switcher,.daybar,.legend,.line,.yearbox{display:flex;align-items:center}
-.top{background:white;border-bottom:1px solid var(--edge)}.head{min-height:72px;justify-content:space-between}.title{gap:12px}.brand{width:35px;height:36px}.title h1{font-size:22px;letter-spacing:.03em;font-weight:760}.title span{font-size:14px;color:var(--muted);border-left:1px solid #d9e1e1;padding-left:14px;line-height:1.1}
+.top{background:white;border-bottom:1px solid var(--edge)}.head{min-height:72px;justify-content:space-between}.title{gap:12px}.brand{width:35px;height:36px}.title h1{font-size:22px;letter-spacing:.03em;font-weight:760}
 .action{gap:10px}.tool{gap:7px;justify-content:center;border-radius:10px;font-size:14px;font-weight:600;padding:9px 15px;background:white;border:1px solid #dce6e5}
 .tool:hover,.switcher button:not(:disabled):hover,.yearbox:hover,.select-month:hover{background:#e3f2ee;color:var(--green)}.share{color:white;background:var(--green);border-color:var(--green)}.share:hover{background:#065e55;color:white}
 .banner{position:relative;isolation:isolate;overflow:hidden;margin:26px 0 24px;background:linear-gradient(112deg,#e6f6f0 10%,#dff3f1 45%,#ceecf7);border-radius:22px;min-height:190px;display:flex;align-items:center}
@@ -39,7 +39,7 @@ select{position:absolute;inset:0;width:100%;height:100%;opacity:0}.yearbox:focus
 .line+.line:before{content:"";position:absolute;top:0;left:24px;right:24px;height:1px;background:#edf0f0}
 .line:hover{background:#f8fbfb}.line:focus-visible{outline-offset:-4px}
 .line .info{display:grid;gap:4px;min-width:0}.info strong{font-size:16px;font-weight:650}.dates,.note{font-size:13px;color:var(--muted)}.note{padding:5px 24px 18px}
-.line .icon{color:#9eafb3;width:15px}.line:hover .icon{color:var(--green)}
+.line .icon{color:#9eafb3;width:15px}.line:hover .icon{color:var(--green)}.info+.icon{margin-left:auto}
 .tag{margin-left:auto;background:var(--wash);color:var(--fg);font-size:13px;font-weight:650;padding:4px 10px;border-radius:8px;white-space:nowrap}
 .line[data-kind=makeup]{min-height:54px;padding-block:10px}.line[data-kind=makeup] strong{font-size:15px;font-weight:550}
 .stamp{display:grid;place-items:center;flex:none;background:#f6f8f9;color:#304a55;width:48px;height:55px;border-radius:11px;padding-bottom:3px;font-weight:700;font-size:20px;line-height:1.15}
@@ -62,22 +62,55 @@ footer{text-align:center;padding:28px 0 38px;font-size:13px;color:var(--muted)}f
 #back-list{display:flex;gap:6px;align-items:center;font-size:14px;flex:none;padding:6px;margin-right:-4px}
 @media(max-width:1000px){.months{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:1.1fr 1fr;gap:14px}.line{padding-inline:16px;gap:10px}.panel h2{padding-inline:16px}.month h2{padding-inline:2px}.stamp{display:none}.banner>.art{width:70%}}
 @media(max-width:790px){.cards{grid-template-columns:1fr}.banner{min-height:165px}.line{min-height:78px}.stamp{display:grid}.banner>.art{width:65%}.caption{padding-left:4%}#period{font-size:13px}}
-@media(max-width:690px){
- .wrap{width:calc(100% - 32px)}.head{min-height:60px}.title{gap:8px}.title h1{font-size:19px}.title span{padding-left:8px;font-size:12px}.brand{width:29px}.tool{padding:7px 10px;font-size:13px}.action{gap:6px}#print{display:none}
- .banner{min-height:192px;margin:17px 0;border-radius:17px;align-items:start;background:linear-gradient(120deg,#e3f5f0,#d7f0f4)}
- .caption{padding:18px 18px 70px}.banner>.art{width:100%;height:56%}.banner:after{background:linear-gradient(153deg,#e5f6f1 15%,#e5f6f100 72%)}.eyebrow{font-size:12px}.eyebrow #occasion{font-size:11px}
- #count{margin:8px 0 5px;font-size:25px}#period{font-size:12px}.toolbar{flex-wrap:wrap;gap:11px;margin-bottom:14px}.mode{width:100%;gap:0}.mode button{flex:1;justify-content:center;padding:8px 0}
- .switcher{width:100%;gap:0}.yearbox{font-size:20px}#now{margin-left:auto}.switcher button:first-child{margin-left:-6px}
- .line{gap:9px;padding-inline:15px}.line+.line:before{left:15px;right:15px}.line .tag{padding:4px 8px;font-size:12px}.line .icon{width:12px}.info strong{font-size:15px}.stamp{width:39px;height:49px;font-size:18px}.dates{font-size:12px}.note{padding-inline:15px;font-size:12px}
- .panel h2{font-size:16px;padding-block:15px 9px}.months{grid-template-columns:1fr;gap:14px}.month{padding:0 13px 16px}.month h2{padding-bottom:12px}.grid{gap:4px}.grid button{height:40px;font-size:15px}.legend{font-size:12px;gap:6px 12px}.legend span{gap:4px}
- .daybar{padding:10px 12px;gap:6px;margin-bottom:14px}#detail{display:grid;font-size:14px}#detail span{font-size:13px!important}.select-month{font-size:13px}
- footer span{display:block}footer span+span:before{content:none}
+@media screen and (max-width:690px){
+ :root{--gutter:clamp(12px,4vw,20px);--toolbar:60px;-webkit-text-size-adjust:100%}
+ body{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+ .wrap{width:auto;margin-inline:var(--gutter)}
+ .top{background:#e6f6f0;border:0}
+ .head{min-height:54px;padding-top:env(safe-area-inset-top)}
+ .title{gap:8px}.title h1{font-size:20px}.brand{width:28px;height:30px}
+ .share,.share:hover{border:0;background:none;color:var(--green);min-height:44px;padding:0 6px;gap:5px}
+ #print,.wide,#prev,#next,#back-list,.stamp,.line .icon{display:none}
+ .banner{margin:0 calc(-1 * var(--gutter));min-height:0;border-radius:0;align-items:start;background:linear-gradient(#e6f6f0,#d8f0f3)}
+ .caption{padding:9px var(--gutter) clamp(72px,20vw,105px)}
+ .banner>.art{width:100%;height:min(26vw,126px)}
+ .banner:after{background:linear-gradient(156deg,#e6f6f0 18%,#e6f6f000 67%)}
+ .eyebrow{font-size:13px;flex-wrap:wrap;gap:4px 8px}.eyebrow span:empty{display:none}
+ #count{margin:6px 0 4px;font-size:clamp(22px,6.4vw,28px);text-wrap:balance}
+ #period{font-size:13px}
+ .toolbar{position:sticky;top:0;z-index:4;height:var(--toolbar);margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter);gap:4px;background:var(--paper)}
+ .switcher{gap:5px}.yearbox{font-size:18px;gap:4px;padding:0;height:44px}
+ #now{font-size:14px;border:none;background:none;margin:0;padding-inline:8px;min-height:44px}
+ .mode{gap:0;padding:3px;border-radius:11px}
+ .mode button{padding:0 12px;gap:5px;height:40px;font-size:14px}
+ .mode .icon{width:16px;height:16px}
+ .cards,.stack,.months{grid-template-columns:minmax(0,1fr);gap:14px}
+ .panel{box-shadow:none;border:0;border-radius:14px}
+ .panel h2{padding:16px 16px 6px;gap:8px;font-size:17px}.panel small{font-size:12px}
+ .symbol{background:none;width:auto;height:22px}
+ .line{min-height:69px;padding:11px 16px;gap:6px}
+ .line+.line:before{left:16px;right:16px}.line .info{gap:3px}
+ .line .tag{font-size:14px;padding:0;background:none;font-weight:600}
+ .line[data-kind=makeup]{min-height:49px}
+ .info strong,.line[data-kind=makeup] strong{font-size:16px}
+ .dates{font-size:13px;text-wrap:balance}.note{padding:2px 16px 14px;font-size:12px}
+ .month{padding:0 10px 13px;scroll-margin-top:calc(var(--toolbar) + 54px)}
+ .month h2{padding:13px 5px 10px}.grid{gap:3px}.grid button{height:clamp(40px,11.5vw,52px);font-size:16px}
+ .grid>span{font-size:13px}.legend{font-size:12px;justify-content:space-between;gap:6px;padding:0 1px 10px}
+ .legend span{gap:4px}.legend i{width:8px;height:8px}
+ .daybar{top:var(--toolbar);padding:0 0 10px;gap:6px;margin:0;background:var(--paper);box-shadow:none;color:var(--ink);border-radius:0;min-height:54px}
+ #detail{gap:1px 8px;font-size:15px}.daybar #detail span{font-size:14px;font-weight:550;color:var(--green)}
+ .select-month{font-size:14px;height:44px;padding-inline:12px;gap:5px;color:var(--green);background:white}
+ footer{font-size:12px;line-height:1.8;padding:20px 0 28px}footer span{display:block}footer span+span:before{content:none}
 }
-@media(max-width:400px){.stamp{display:none}.title span{font-size:11px}.line .icon{display:none}.title{gap:6px}.line{gap:6px}}
+@media screen and (max-width:365px){
+ .mode .icon{display:none}.mode button{padding:0 13px}.line{padding-inline:12px}
+ .yearbox{font-size:17px}.line .tag{font-size:13px}.dates{font-size:12px}
+}
 @media print{
  @page{size:A4 portrait;margin:10mm}
  :root{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
- .wrap{width:100%}.banner,.action,.mode,.switcher button,.daybar,#copy,#status,.line .icon,.yearbox .icon,.top .title span{display:none!important}
+ .wrap{width:100%}.banner,.action,.mode,.switcher button,.daybar,#copy,#status,.line .icon,.yearbox .icon{display:none!important}
  .top,.head,.toolbar{border:none;min-height:0;margin:0}.head{float:left}.yearbox{margin-left:auto}.toolbar{padding-bottom:12px}.months{grid-template-columns:repeat(3,1fr);gap:8px}
  .month{padding:8px}.month h2{padding:0 0 5px}.month h2 span{font-size:14px}.month h2 small{font-size:10px}
  .grid{gap:2px}.grid button{height:23px;font-size:12px;border-radius:5px}.grid>span{padding:0;font-size:10px}.panel{break-inside:avoid}
@@ -96,7 +129,7 @@ footer{text-align:center;padding:28px 0 38px;font-size:13px;color:var(--muted)}f
  <symbol id="bag" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="13" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 4 20 0M12 12v4"/></symbol>
 </svg>
 <header class="top"><div class="head wrap">
- <div class="title"><svg class="brand" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="4" width="34" height="31" rx="8" fill="#09776b"/><path d="M8 14h20M11 2v6M25 2v6" stroke="#fff" stroke-width="2.7" stroke-linecap="round"/><circle cx="18" cy="24" r="5.4" fill="#ffcd71"/></svg><h1>深圳校历</h1><span>义务教育阶段</span></div>
+ <div class="title"><svg class="brand" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="4" width="34" height="31" rx="8" fill="#09776b"/><path d="M8 14h20M11 2v6M25 2v6" stroke="#fff" stroke-width="2.7" stroke-linecap="round"/><circle cx="18" cy="24" r="5.4" fill="#ffcd71"/></svg><h1>深圳校历</h1></div>
  <div class="action">
  <button class="tool" id="print"><svg class="icon" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>打印</button>
  <button class="tool share" id="share"><svg class="icon" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4M9 14l6 4"/></svg>分享</button>
@@ -150,8 +183,8 @@ footer{text-align:center;padding:28px 0 38px;font-size:13px;color:var(--muted)}f
    <button id="now">今天</button>
   </div>
   <div class="mode" role="group" aria-label="显示方式">
-   <button id="listing" aria-pressed="true"><svg class="icon"><use href="#list"/></svg>安排清单</button>
-   <button id="monthly" aria-pressed="false"><svg class="icon"><use href="#grid"/></svg>月历视图</button>
+   <button id="listing" aria-pressed="true"><svg class="icon"><use href="#list"/></svg><span><span class="wide">安排</span>清单</span></button>
+   <button id="monthly" aria-pressed="false"><svg class="icon"><use href="#grid"/></svg><span>月历<span class="wide">视图</span></span></button>
   </div>
  </div>
  <input readonly id="copy" aria-label="复制此链接分享校历" hidden>
@@ -167,7 +200,7 @@ footer{text-align:center;padding:28px 0 38px;font-size:13px;color:var(--muted)}f
  <noscript>请启用 JavaScript 查看全年校历。</noscript>
  <div id="status" role="status"></div>
 </main>
-<footer class="wrap"><span>依据国务院办公厅放假安排及深圳市教育局校历</span><span>具体教学安排以学校通知为准</span></footer>
+<footer class="wrap"><span>国务院办公厅放假安排、深圳市教育局校历</span><span>寒暑假日期适用于深圳小学和初中</span></footer>
 <script id="dates" type="application/json">{"school":[2026,2027],"national":[2026,2027],"years":[2026,2027],"makeup":["2026-01-04","2026-02-14","2026-02-28","2026-05-09","2026-09-20","2026-10-10","2027-01-31","2027-02-14","2027-05-08","2027-09-26","2027-10-09"],"periods":[{"name":"元旦","start":"2026-01-01","end":"2026-01-03","days":3,"school":false,"provisional":false},{"name":"寒假","start":"2026-01-31","end":"2026-03-01","days":30,"school":true,"provisional":false},{"name":"春节","start":"2026-02-15","end":"2026-02-23","days":9,"school":false,"provisional":false},{"name":"清明节","start":"2026-04-04","end":"2026-04-06","days":3,"school":false,"provisional":false},{"name":"劳动节","start":"2026-05-01","end":"2026-05-05","days":5,"school":false,"provisional":false},{"name":"端午节","start":"2026-06-19","end":"2026-06-21","days":3,"school":false,"provisional":false},{"name":"暑假","start":"2026-07-11","end":"2026-08-31","days":52,"school":true,"provisional":false},{"name":"中秋节","start":"2026-09-25","end":"2026-09-27","days":3,"school":false,"provisional":false},{"name":"国庆节","start":"2026-10-01","end":"2026-10-07","days":7,"school":false,"provisional":false},{"name":"元旦","start":"2027-01-01","end":"2027-01-03","days":3,"school":false,"provisional":false},{"name":"寒假","start":"2027-01-23","end":"2027-02-21","days":30,"school":true,"provisional":false},{"name":"春节","start":"2027-02-05","end":"2027-02-13","days":9,"school":false,"provisional":false},{"name":"清明节","start":"2027-04-03","end":"2027-04-05","days":3,"school":false,"provisional":false},{"name":"劳动节","start":"2027-05-01","end":"2027-05-05","days":5,"school":false,"provisional":false},{"name":"端午节","start":"2027-06-09","end":"2027-06-09","days":1,"school":false,"provisional":false},{"name":"暑假","start":"2027-07-10","end":"2027-08-31","days":53,"school":true,"provisional":true},{"name":"中秋节","start":"2027-09-15","end":"2027-09-15","days":1,"school":false,"provisional":false},{"name":"国庆节","start":"2027-10-01","end":"2027-10-07","days":7,"school":false,"provisional":false}]}</script>
 <script>
 'use strict';
@@ -204,22 +237,23 @@ function dateText(iso,y){
   return (year===y?'':year+'年')+m+'月'+d+'日（周'+weekdays[weekday(iso)]+'）';
 }
 function dateRange(p,y){
-  return dateText(p.start,y)+(p.days>1?' 至 '+dateText(p.end,y):'');
+  const short=iso=>dateText(iso,y).replace('（',' ').replace('）','');
+  return short(p.start)+(p.days>1?' – '+short(p.end):'');
 }
 function label(p){return p.name+(p.provisional?'（暂定）':'');}
 function summary(){
   const [y,m,d]=parts(today);
   $('count').replaceChildren();
   if(year!==currentYear){
-    $('today').textContent='深圳市 · 义务教育阶段';
+    $('today').textContent='';
     $('occasion').textContent='';
-    $('count').textContent=year+' 年全年安排';
+    $('count').textContent=year+' 年校历';
     const totals=[];
     if(national.includes(year)){
       totals.push(periods.filter(p=>!p.school&&inYear(p,year)).length+' 段法定假期');
       totals.push(makeup.filter(iso=>parts(iso)[0]===year).length+' 天调休上班');
     }
-    if(school.includes(year))totals.push('寒暑假');
+    if(!totals.length&&school.includes(year))totals.push('寒暑假');
     $('period').textContent=totals.join(' · ');
     return;
   }
@@ -233,12 +267,13 @@ function summary(){
     $('period').textContent=dateRange(next,y)+(next.provisional?' · 暂定':'');
   }else{
     $('count').textContent='深圳全年校历';
-    $('period').textContent='下一次假期安排待公布或核对';
+    $('period').textContent='下一次假期尚未公布';
   }
 }
 function card(kind,title,total,symbol){
   const box=el('section','panel'),heading=el('h2'),badge=el('span','symbol');
-  box.dataset.kind=kind;badge.append(icon(symbol));heading.append(badge,title,el('small','',total));
+  box.dataset.kind=kind;badge.append(icon(symbol));heading.append(badge,title);
+  if(total)heading.append(el('small','',total));
   box.append(heading);return box;
 }
 function item(box,iso,title,range,badge,current){
@@ -251,30 +286,34 @@ function item(box,iso,title,range,badge,current){
   const info=el('span','info');
   info.append(el('strong','',title));
   if(range)info.append(el('span','dates',range));
-  const tag=el('span','tag',badge);
-  if(!range&&onDay(iso).some(p=>p.school))tag.dataset.kind='school';
-  row.append(info,tag,icon('chevron'));row.title='在月历中查看'+title;
+  row.append(info);
+  if(badge){
+    const tag=el('span','tag',badge);
+    if(!range&&onDay(iso).some(p=>p.school))tag.dataset.kind='school';
+    row.append(tag);
+  }
+  row.append(icon('chevron'));row.title='在月历中查看'+title;
   row.onclick=()=>navigate(iso<dateKey(year,1,1)?dateKey(year,1,1):iso);
   box.append(row);
 }
 function renderList(){
   const spans=periods.filter(p=>inYear(p,year));
   const days=makeup.filter(d=>parts(d)[0]===year);
-  const holidays=card('holiday','法定节假日',national.includes(year)?spans.filter(p=>!p.school).length+' 段假期':'待公布','sun');
-  const vacations=card('school','深圳寒暑假','义务教育阶段','school');
+  const holidays=card('holiday','法定节假日','','sun');
+  const vacations=card('school','寒暑假','','school');
   const work=card('makeup','调休上班日',national.includes(year)?days.length+' 天':'待公布','bag');
   for(const p of spans)item(p.school?vacations:holidays,p.start,p.name,dateRange(p,year),
-    (p.provisional?'暂定 · ':'')+p.days+' 天',p.start<=today&&today<=p.end);
+    p.days+' 天',p.start<=today&&today<=p.end);
   for(const d of days){
     const vacation=onDay(d).find(p=>p.school);
-    item(work,d,dateText(d,year),'',vacation?vacation.name+'期间':'调休上班',d===today);
+    item(work,d,dateText(d,year),'',vacation?vacation.name+'期间':'',d===today);
   }
   if(!national.includes(year)){
-    holidays.append(el('p','note','全年放假安排待公布或核对。'));
-    work.append(el('p','note','调休上班日期待公布或核对。'));
+    holidays.append(el('p','note','放假日期待公布。'));
+    work.append(el('p','note','调休日期待公布。'));
   }
-  if(!school.includes(year))vacations.append(el('p','note','深圳义务教育阶段校历待核对。'));
-  if(spans.some(p=>p.provisional))vacations.append(el('p','note','暑假结束日期暂定，待下一学年开学日期确认。'));
+  if(!school.includes(year))vacations.append(el('p','note','寒暑假日期待公布。'));
+  if(spans.some(p=>p.provisional))vacations.append(el('p','note','暑假结束日期暂定。'));
   const side=el('div','stack');side.append(vacations,work);
   $('schedule').replaceChildren(holidays,side);
 }
@@ -335,21 +374,30 @@ function navigate(target,push=true){
   $('listing').setAttribute('aria-pressed',String(!monthly));$('monthly').setAttribute('aria-pressed',String(monthly));
   $('calendar').hidden=!monthly;$('schedule').hidden=monthly;$('copy').hidden=true;
   const missing=[!national.includes(year)&&'法定节假日和调休',!school.includes(year)&&'深圳寒暑假'].filter(Boolean);
-  $('warning').hidden=!missing.length;$('warning').textContent=missing.join('、')+'安排待核对，当前仅展示已知日期。';
+  $('warning').hidden=!missing.length;$('warning').textContent=missing.join('、')+'日期待公布。';
   if(monthly){
     renderMonths();
     selectDate(iso||(year===currentYear?today:dateKey(year,1,1)),!!iso);
   }else renderList();
 }
-function chooseYear(y){navigate(String(y)+(monthly?'-months':''));}
+const mobile=matchMedia('(max-width:690px)');
+function chooseYear(y){
+  navigate(String(y)+(monthly?'-months':''));
+  window.scrollTo(0,0);
+}
 $('year').replaceChildren(...years.map(y=>new Option(y+' 年',y)));
 $('year').onchange=e=>chooseYear(Number(e.target.value));
 $('prev').onclick=()=>chooseYear(years[years.indexOf(year)-1]);
 $('next').onclick=()=>chooseYear(years[years.indexOf(year)+1]);
 $('now').onclick=()=>navigate(today);
-$('listing').onclick=()=>{if(monthly)navigate(String(year));};
+$('listing').onclick=()=>{if(monthly){navigate(String(year));window.scrollTo(0,0);}};
 $('back-list').onclick=()=>{navigate(String(year));$('listing').focus({preventScroll:true});window.scrollTo(0,0);};
-$('monthly').onclick=()=>{if(!monthly)navigate(year+'-months');};
+$('monthly').onclick=()=>{
+  if(monthly)return;
+  const jumpToCurrent=mobile.matches&&year===currentYear&&parts(today)[1]!==1;
+  navigate(jumpToCurrent?today:year+'-months');
+  if(!jumpToCurrent)window.scrollTo(0,0);
+};
 $('month').append(new Option('跳至月份',''),...Array.from({length:12},(_,i)=>new Option(i+1+' 月',i+1)));
 $('month').onchange=e=>{if(e.target.value)selectDate(dateKey(year,Number(e.target.value),1),true);};
 $('print').onclick=()=>window.print();

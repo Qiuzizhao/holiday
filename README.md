@@ -2,7 +2,7 @@
 
 [打开校历](https://qiuzizhao.github.io/shenzhen-school-calendar/) · [查看 2027 年月历](https://qiuzizhao.github.io/shenzhen-school-calendar/#2027-months)
 
-一张适合老师、家长和学生使用的深圳义务教育阶段校历。支持查看法定假期、调休上班日、寒暑假和假期倒计时。
+查看深圳小学和初中的寒暑假、法定假期、调休上班日和假期倒计时。
 
 - 点击安排清单中的任意一项，跳到月历对应日期。重叠日期同时标记多项安排。
 - 点击「分享」可分享所选年份或某一天。电脑端可打印清单和全年月历。

@@ -13,9 +13,9 @@ class CalendarTests(unittest.TestCase):
         self.assertEqual(sanitize(self.data), self.data)
         self.assertEqual(update(self.html, self.data), self.html)
         self.assertIn('beijingDate()', self.html)
-        for text in ('安排清单', '月历视图', '深圳寒暑假', '调休上班日'):
+        for text in ('清单', '月历', '寒暑假', '调休上班日'):
             self.assertIn(text, self.html)
-        for text in ('<script src=', 'fetch(', '__CALENDAR_DATES__', 'https://', '/api/'):
+        for text in ('义务教育阶段', '<script src=', 'fetch(', '__CALENDAR_DATES__', 'https://', '/api/'):
             self.assertNotIn(text, self.html)
 
     def test_ignore_unrelated_fields(self):
