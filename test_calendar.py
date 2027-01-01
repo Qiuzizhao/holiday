@@ -12,8 +12,8 @@ class CalendarTests(unittest.TestCase):
     def test_static_page(self):
         self.assertEqual(sanitize(self.data), self.data)
         self.assertEqual(update(self.html, self.data), self.html)
-        self.assertIn('<title>放假指南</title>', self.html)
-        self.assertIn('<h1>放假指南</h1>', self.html)
+        self.assertIn('<title>加班指南</title>', self.html)
+        self.assertIn('<h1>加班指南</h1>', self.html)
         self.assertIn('beijingDate()', self.html)
         for text in ('清单', '月历', '寒暑假', '调休上班日'):
             self.assertIn(text, self.html)
