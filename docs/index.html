@@ -51,14 +51,18 @@
 .legend{font-size:13px;gap:8px 18px;flex-wrap:wrap;color:#486068;padding:2px 0 14px}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:10px;height:10px;background:var(--mark);border-radius:3px}
 .daybar{background:var(--paper);gap:12px;padding:0 0 12px;min-height:56px;position:sticky;top:var(--toolbar);z-index:2}
 #detail{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 18px;font-size:16px}.daybar #detail span{font-size:14px;color:var(--green)}
-.select-month{flex:none;margin-left:auto;font-size:14px;font-weight:500;background:white;padding-inline:11px}
+.month-nav{display:flex;align-items:center;margin-left:auto;flex:none}.step,.day-label{display:none}.select-month{flex:none;font-size:14px;font-weight:500;background:white;padding-inline:11px}
 @media(min-width:691px){.banner>.art{mask-image:linear-gradient(90deg,transparent 7%,black 38%)}}
 @media(max-width:1000px){.months{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:1.1fr 1fr;gap:14px}.line{padding-inline:16px;gap:10px}.panel h2{padding-inline:16px}.month h2{padding-inline:2px}.banner>.art{width:70%}}
 @media(max-width:790px){.cards{grid-template-columns:1fr}.banner{min-height:165px}.line{min-height:78px}.banner>.art{width:65%}.caption{padding-left:4%}#period{font-size:13px}}
-@media screen and (max-width:690px){
+@media screen and (max-width:690px), screen and (max-width:960px) and (max-height:500px){
  :root{--gutter:clamp(12px,4vw,20px);--toolbar:60px;-webkit-text-size-adjust:100%}
  body{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
  .wrap{width:auto;margin-inline:var(--gutter)}
+ button,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+ button:active:not(:disabled){background-color:#dcefe9}
+ select{font-size:16px}
+
  .banner{margin:0 calc(-1 * var(--gutter));min-height:0;border-radius:0;align-items:start;background:linear-gradient(#e6f6f0,#d8f0f3)}
  .intro{gap:6px 12px;justify-content:space-between}
  .title{gap:6px}.brand{width:23px;height:25px}.title h1{font-size:17px}
@@ -68,30 +72,56 @@
  .eyebrow{font-size:13px;flex-wrap:wrap;gap:4px 6px}
  #count{margin:14px 0 4px;font-size:clamp(22px,6.4vw,28px);text-wrap:balance}
  #period{font-size:13px}
- .toolbar{margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter);gap:4px}
+ .toolbar{top:env(safe-area-inset-top);box-shadow:0 calc(-1 * env(safe-area-inset-top)) var(--paper);margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);gap:4px}
  .switcher{gap:5px}.yearbox{font-size:18px;gap:4px;padding:0;height:44px}
  #now{font-size:14px;border:none;background:none;margin:0;padding-inline:8px;min-height:44px}
  .mode{gap:0;padding:3px;border-radius:11px}
- .mode button{padding:0 12px;gap:5px;height:40px;font-size:14px}
+ .mode button{padding:0 clamp(12px,4vw,22px);height:44px;font-size:15px}
  .cards,.stack,.months{grid-template-columns:minmax(0,1fr);gap:14px}
  .panel{box-shadow:none;border:0;border-radius:14px}
  .panel h2{padding:16px 16px 6px;gap:8px;font-size:17px}.panel small{font-size:12px}
- .line{min-height:69px;padding:11px 16px;gap:6px}
- .line+.line:before{left:16px;right:16px}.line .info{gap:3px}
+ .line{min-height:62px;padding:8px 16px;gap:6px}
+ .line+.line:before{left:16px;right:16px}.line .info{gap:1px}
  .line[data-kind=makeup]{min-height:49px}
  .info strong,.line[data-kind=makeup] strong{font-size:16px}
- .dates{font-size:13px;text-wrap:balance}.note{padding:2px 16px 14px;font-size:12px}
- .month{padding:0 10px 13px;scroll-margin-top:calc(var(--toolbar) + 54px)}
- .month h2{padding:13px 5px 10px}.grid{gap:3px}.grid button{height:clamp(40px,11.5vw,52px);font-size:16px}
- .grid>span{font-size:13px}.legend{font-size:12px;justify-content:space-between;gap:6px;padding:0 1px 10px}
+ .dates{font-size:clamp(13px,3.6vw,15px);text-wrap:balance}.note{padding:2px 16px 14px;font-size:12px}
+ .month:not(.active){display:none}
+ .months{touch-action:pan-y pinch-zoom}
+ .month{padding:0 7px 12px;border-radius:0 0 16px 16px}
+ #calendar{display:flex;flex-direction:column;scroll-margin-top:calc(var(--toolbar) + env(safe-area-inset-top))}
+
+ .month-nav{background:white;border-radius:16px 16px 0 0;width:100%;justify-content:space-between;padding:6px 4px 2px}
+ .step{display:grid;place-items:center;width:48px;height:44px;color:var(--green);border-radius:12px}
+ #earlier svg{transform:rotate(90deg)}#later svg{transform:rotate(-90deg)}
+ .step:disabled{color:#b6c4c7}
+ .grid{grid-template-columns:repeat(7,minmax(0,1fr));padding-top:6px;gap:3px}
+ .grid button[aria-pressed=true]{outline:2px solid var(--green);outline-offset:-2px;box-shadow:none}
+ .grid button[aria-current=date][aria-pressed=true]{outline:2px solid white;outline-offset:-4px}
+ .month h2{display:none}
+ .grid button{height:clamp(44px,12.4vw,58px);font-size:17px;line-height:1.12}
+ .day-label{display:block;font-size:10px;font-weight:550;margin-top:2px}
+ .grid>span{font-size:13px}.legend{order:2;margin:12px 2px 0;font-size:12px;justify-content:space-between;gap:6px;padding:0 1px 10px}
  .legend span{gap:4px}.legend i{width:8px;height:8px}
- .daybar{padding-bottom:10px;gap:6px;min-height:54px}
- #detail{gap:1px 8px;font-size:15px}.daybar #detail span{font-size:14px;font-weight:550;color:var(--green)}
- .select-month{font-size:14px;height:44px;padding-inline:12px;gap:5px;color:var(--green);background:white}
+ .daybar{display:contents}
+ #detail{order:1;padding:12px 0 0;justify-content:center;gap:1px 6px;font-size:15px;min-height:32px}.daybar #detail span{font-size:14px;font-weight:550;color:var(--green)}
+ .select-month{font-size:19px;font-weight:700;height:44px;padding-inline:16px;gap:6px;background:transparent}
 }
 @media screen and (max-width:365px){
- .mode button{padding:0 13px}.line{padding-inline:12px}
- .yearbox{font-size:17px}.line .tag{font-size:13px}.dates{font-size:12px}
+ .mode button{padding:0 10px}.line{padding-inline:12px}
+ .yearbox{font-size:17px}.line .tag{font-size:13px}.dates{font-size:13px}
+}
+@media screen and (max-width:690px) and (max-height:740px){
+ .caption{padding-bottom:58px}.banner>.art{height:76px}
+ #count{margin-top:8px}.grid button{height:44px}
+}
+@media screen and (max-width:960px) and (max-height:500px){
+ #calendar{scroll-margin-top:0}
+ .toolbar{position:static}.grid button{height:44px}
+ .caption{padding-bottom:20px;width:60%}.banner>.art{width:58%;height:100%}
+ .banner:after{background:linear-gradient(90deg,#e6f6f0 42%,transparent 77%)}
+ .intro{justify-content:flex-start}.month-nav{padding-block:0}
+ .grid{padding-top:0}.grid>span{padding-bottom:0}
+ .day-label{font-size:11px}
 }
 @media print{
  @page{size:A4 portrait;margin:10mm}
@@ -100,7 +130,7 @@
  .banner,.toolbar{background:none;min-height:0;margin:0}.banner{float:left}.caption{padding:0}.yearbox{margin-left:auto}.toolbar{padding-bottom:12px}.months{grid-template-columns:repeat(3,1fr);gap:8px}
  .month{padding:8px}.month h2{padding:0 0 5px}.month h2 span{font-size:14px}.month h2 small{font-size:10px}
  .grid{gap:2px}.grid button{height:23px;font-size:12px;border-radius:5px}.grid>span{padding:0;font-size:10px}.panel{break-inside:avoid}
- .cards{grid-template-columns:1.1fr 1fr;gap:10px}.line{min-height:74px;padding-inline:10px}.line .info .dates{font-size:12px}.note{font-size:12px;padding-inline:10px}
+ .cards{grid-template-columns:1.1fr 1fr;gap:10px}.line{min-height:74px;padding-inline:10px}.line .info .dates{font-size:13px}.note{font-size:12px;padding-inline:10px}
 }
 </style>
 </head>
@@ -166,7 +196,11 @@
  <div id="schedule" class="cards"></div>
  <section id="calendar" hidden aria-label="全年月历">
   <div class="legend"><span data-kind="holiday"><i></i>法定节假日</span><span data-kind="school"><i></i>寒暑假</span><span data-kind="makeup"><i></i>调休上班</span><span data-kind="weekend"><i></i>周末</span></div>
-  <div class="daybar"><p id="detail" aria-live="polite"></p><label class="select-month"><span id="month-label">跳至月份</span><svg class="icon"><use href="#down"/></svg><select id="month" aria-label="跳至月份"></select></label>
+  <div class="daybar"><p id="detail" aria-live="polite"></p><div class="month-nav">
+    <button class="step" id="earlier" aria-label="上个月"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
+    <label class="select-month"><span id="month-label">跳至月份</span><svg class="icon"><use href="#down"/></svg><select id="month" aria-label="跳至月份"></select></label>
+    <button class="step" id="later" aria-label="下个月"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
+   </div>
   </div>
   <div class="months" id="months"></div>
  </section>
@@ -295,6 +329,9 @@ function renderMonths(){
       if(d===1)cell.style.gridColumnStart=weekday(iso)||7;
       if(kinds.length)cell.dataset.kind=kinds[0];
       if(kinds.length>1){const dot=el('i');dot.dataset.kind=kinds[1];cell.append(dot);}
+      const event=onDay(iso).find(p=>p.start===iso);
+      const hint=event?event.name.split('、')[0]:kinds[0]==='makeup'?'班':'';
+      if(hint)cell.append(el('span','day-label',hint));
       if(iso===today)cell.setAttribute('aria-current','date');
       cell.onclick=()=>selectDate(iso,false);
       grid.append(cell);
@@ -307,19 +344,35 @@ function selectDate(iso,jump){
   $('months').querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');
   cell.setAttribute('aria-pressed','true');
   $('detail').replaceChildren(el('strong','',dateText(iso,year)),el('span','',describe(iso).text));
-  $('month-label').textContent=parts(iso)[1]+' 月';$('month').value='';
-  history.replaceState(null,'','#'+iso);
+  selected=iso;
+  const month=parts(iso)[1];
+  $('months').querySelector('.active')?.classList.remove('active');
+  cell.closest('.month').classList.add('active');
+  $('month-label').textContent=month+'月';$('month').value=mobile.matches?String(month):'';
+  $('earlier').disabled=month===1;$('later').disabled=month===12;
+  if((!mobile.matches||location.hash||iso!==today)&&location.hash!=='#'+iso)history.replaceState(null,'','#'+iso);
   if(jump){
     cell.focus({preventScroll:true});
-    cell.closest('.month').scrollIntoView({block:'start'});
+    if(mobile.matches){
+      const grid=$('months').getBoundingClientRect();
+      const bottom=grid.bottom+window.scrollY;
+      if(bottom<=window.innerHeight)window.scrollTo(0,0);
+      else $('calendar').scrollIntoView({block:'start'});
+    }else cell.closest('.month').scrollIntoView({block:'start'});
   }
 }
-let year=currentYear,monthly=false;
+let year=currentYear,monthly=false,selected='';
+const listPositions=new Map();
+const mobile=matchMedia('(max-width:690px), (max-width:960px) and (max-height:500px)');
+function defaultDate(y){
+  return today.startsWith(y+'-')?today:dateKey(y,parts(today)[1],1);
+}
 function navigate(target,push=true){
   const match=/^(\d{4})(?:-(months|\d{2}-\d{2}))?$/.exec(target);
+  if(!monthly&&!$('schedule').hidden&&$('schedule').childElementCount)listPositions.set(year,window.scrollY);
   year=match&&years.includes(Number(match[1]))?Number(match[1]):currentYear;
   summary();
-  monthly=!!match?.[2];
+  monthly=!!match?.[2]||(!target&&mobile.matches);
   const iso=monthly&&target.length===10&&target.startsWith(year+'-')&&Number.isFinite(time(target))&&new Date(time(target)).toISOString().slice(0,10)===target?target:null;
   if(push)history.pushState(null,'','#'+target);
   $('year-label').textContent=year+' 年';$('year').value=String(year);
@@ -328,11 +381,16 @@ function navigate(target,push=true){
   const missing=[!national.includes(year)&&'法定节假日和调休',!school.includes(year)&&'深圳寒暑假'].filter(Boolean);
   $('warning').hidden=!monthly||!missing.length;$('warning').textContent=missing.join('、')+'日期待公布。';
   if(monthly){
-    renderMonths();
-    selectDate(iso||(year===currentYear?today:dateKey(year,1,1)),!!iso);
-  }else renderList();
+    if($('months').dataset.year!==String(year)){
+      renderMonths();
+      $('months').dataset.year=String(year);
+    }
+    selectDate(iso||defaultDate(year),!!iso);
+  }else{
+    renderList();
+    if(mobile.matches)window.scrollTo(0,listPositions.get(year)||0);
+  }
 }
-const mobile=matchMedia('(max-width:690px)');
 function chooseYear(y){
   navigate(String(y)+(monthly?'-months':''));
   window.scrollTo(0,0);
@@ -343,19 +401,39 @@ if(years.length===1){
 }
 $('year').replaceChildren(...years.map(y=>new Option(y+' 年',y)));
 $('year').onchange=e=>chooseYear(Number(e.target.value));
-$('now').onclick=()=>navigate(today);
-$('listing').onclick=()=>{if(monthly){navigate(String(year));window.scrollTo(0,0);}};
+$('now').onclick=()=>monthly&&year===currentYear?selectDate(today,true):navigate(today);
+$('listing').onclick=()=>{if(monthly){navigate(String(year));if(!mobile.matches)window.scrollTo(0,0);}};
 $('monthly').onclick=()=>{
   if(monthly)return;
-  const jumpToCurrent=mobile.matches&&year===currentYear&&parts(today)[1]!==1;
-  navigate(jumpToCurrent?today:year+'-months');
-  if(!jumpToCurrent)window.scrollTo(0,0);
+  navigate(year+'-months');
+  window.scrollTo(0,0);
 };
 $('month').append(new Option('跳至月份',''),...Array.from({length:12},(_,i)=>new Option(i+1+' 月',i+1)));
 $('month').onchange=e=>{if(e.target.value)selectDate(dateKey(year,Number(e.target.value),1),true);};
+function stepMonth(delta){
+  const month=parts(selected)[1]+delta;
+  if(month<1||month>12)return;
+  selectDate(dateKey(year,month,1),false);
+}
+$('earlier').onclick=()=>stepMonth(-1);
+$('later').onclick=()=>stepMonth(1);
+let startTouch=null;
+$('months').addEventListener('touchstart',e=>{
+  startTouch=mobile.matches&&e.touches.length===1?e.touches[0]:null;
+},{passive:true});
+$('months').addEventListener('touchcancel',()=>{startTouch=null;});
+$('months').addEventListener('touchend',e=>{
+  if(!startTouch)return;
+  const end=e.changedTouches[0],dx=end.clientX-startTouch.clientX,dy=end.clientY-startTouch.clientY;
+  startTouch=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>1.6*Math.abs(dy))stepMonth(dx<0?1:-1);
+},{passive:true});
+mobile.addEventListener('change',()=>{if(monthly)selectDate(selected,true);});
 window.addEventListener('hashchange',()=>navigate(location.hash.slice(1),false));
 function refreshDate(){
-  if(beijingDate()!==today)location.reload();
+  if(beijingDate()===today)return;
+  if(mobile.matches&&monthly&&selected===today)history.replaceState(null,'',location.pathname+location.search);
+  location.reload();
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDate();});
 setInterval(refreshDate,60000);
