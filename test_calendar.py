@@ -1,0 +1,41 @@
+import copy
+import unittest
+
+from sync_calendar import PAGE, extract, sanitize, update
+
+
+class CalendarTests(unittest.TestCase):
+    def setUp(self):
+        self.html = PAGE.read_text(encoding='utf-8')
+        self.data = extract(self.html)
+
+    def test_static_page(self):
+        self.assertEqual(sanitize(self.data), self.data)
+        self.assertEqual(update(self.html, self.data), self.html)
+        self.assertIn('beijingDate()', self.html)
+        for text in ('安排清单', '月历视图', '深圳寒暑假', '调休上班日'):
+            self.assertIn(text, self.html)
+        for text in ('<script src=', 'fetch(', '__CALENDAR_DATES__', 'https://', '/api/'):
+            self.assertNotIn(text, self.html)
+
+    def test_ignore_unrelated_fields(self):
+        self.data['today'] = '2000-01-01'
+        self.data['periods'][0]['extra'] = '</script>'
+        self.assertEqual(update(self.html, self.data), self.html)
+
+    def test_invalid_data_keeps_previous_page(self):
+        for field, value in [('days', 99), ('name', '<script>'), ('end', '2000-02-31')]:
+            sample = copy.deepcopy(self.data)
+            sample['periods'][0][field] = value
+            with self.assertRaises(ValueError):
+                update(self.html, sample)
+        for field in ['periods', 'makeup']:
+            sample = copy.deepcopy(self.data)
+            sample[field].pop()
+            with self.assertRaises(ValueError):
+                update(self.html, sample)
+
+    def test_overlap(self):
+        self.assertIn('2027-01-31', self.data['makeup'])
+        labels = {p['name'] for p in self.data['periods'] if p['start'] <= '2027-02-05' <= p['end']}
+        self.assertEqual(labels, {'春节', '寒假'})
