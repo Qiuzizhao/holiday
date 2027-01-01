@@ -15,7 +15,7 @@ class CalendarTests(unittest.TestCase):
         self.assertIn('beijingDate()', self.html)
         for text in ('清单', '月历', '寒暑假', '调休上班日'):
             self.assertIn(text, self.html)
-        for text in ('义务教育阶段', '<script src=', 'fetch(', '__CALENDAR_DATES__', 'https://', '/api/'):
+        for text in ('打印', '分享', 'navigator.clipboard', '义务教育阶段', '<script src=', 'fetch(', '__CALENDAR_DATES__', 'https://', '/api/'):
             self.assertNotIn(text, self.html)
 
     def test_ignore_unrelated_fields(self):
