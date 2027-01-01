@@ -14,17 +14,14 @@
 *{box-sizing:border-box}body,h1,h2,p{margin:0}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}button{border:0;background:none;padding:0}button:disabled{color:#b6c4c7;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #419cdb;outline-offset:2px}
 [hidden]{display:none!important}.wrap{padding-bottom:16px;max-width:760px;width:92%;margin:auto}svg.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .flex,.tag,.intro,.title,.mode,.switcher,.daybar,.legend,.line,.yearbox{display:flex;align-items:center}
-.intro{gap:12px;flex-wrap:wrap;justify-content:space-between}.title{gap:8px}.brand{width:26px;height:28px}.title h1{font-size:19px;letter-spacing:.02em;font-weight:700}
-.eyebrow span:empty{display:none}
+.intro{justify-content:center}.title{gap:8px}.brand{width:26px;height:28px}.title h1{font-size:19px;letter-spacing:.02em;font-weight:700}
 .switcher button:not(:disabled):hover,.yearbox:not(.single):hover,.select-month:hover{background:#e3f2ee;color:var(--green)}
 .banner{padding:30px 0 22px;text-align:center}
-.eyebrow{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px}
-#occasion{color:var(--green);font-weight:550}
-#count{margin:30px 0 9px;font-size:30px;line-height:1.25;font-weight:620;letter-spacing:.015em}
+#count{margin:18px 0 9px;font-size:30px;line-height:1.25;font-weight:620;letter-spacing:.015em}
 #count b{display:inline-block;position:relative;padding:0 .04em;margin:0 .15em;font-size:1.48em;line-height:1;color:var(--green);letter-spacing:-.035em;vertical-align:-.04em}
 #count b:after{content:"";position:absolute;inset:auto -3% -.04em;height:.12em;z-index:-1;border-radius:100%;background:#ffd579;transform:rotate(-4deg)}
 #period{color:var(--muted);font-size:15px}
-.toolbar{border-bottom:1px solid var(--edge);justify-content:space-between;gap:16px;position:sticky;top:0;z-index:4;height:var(--toolbar);background:var(--paper)}.switcher,.mode{gap:4px}.switcher button,.yearbox,.select-month{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:9px}.yearbox,.select-month{width:auto;gap:7px;position:relative;font-size:18px;font-weight:650;padding:0}.yearbox .icon,.select-month .icon{width:15px}
+.toolbar{overflow-anchor:none;border-bottom:1px solid var(--edge);justify-content:space-between;gap:16px;position:sticky;top:0;z-index:4;height:var(--toolbar);background:var(--paper)}.switcher,.mode{gap:4px}.switcher button,.yearbox,.select-month{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:9px}.yearbox,.select-month{width:auto;gap:7px;position:relative;font-size:18px;font-weight:650;padding:0}.yearbox .icon,.select-month .icon{width:15px}
 .single .icon,.single select{display:none}select{position:absolute;inset:0;width:100%;height:100%;opacity:0}.yearbox:focus-within,.select-month:focus-within{outline:2px solid var(--green)}#now{width:auto;padding:0 14px;margin-left:7px;font-weight:550;font-size:14px;color:var(--green)}
 .mode{height:100%;gap:24px}
 .mode button{position:relative;height:100%;min-width:44px;font-size:15px;font-weight:550;color:var(--muted)}
@@ -39,17 +36,23 @@
 .panel h2{font-size:18px;padding:19px 24px 6px;display:flex;align-items:center;gap:10px;font-weight:700}
 .panel small{margin-left:auto;font-size:13px;font-weight:450;color:var(--muted)}
 .line{width:100%;gap:14px;position:relative;text-align:left;min-height:58px;padding:12px 4px}
-.line+.line:before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:#edf0f0}
+.entry+.entry{border-top:1px solid #edf0f0}
+.included{display:block;text-align:left;padding:0 4px 10px;font-size:13px;color:var(--muted);min-height:32px}
+.included:hover{color:var(--green);text-decoration:underline}
+@container (min-width:450px){.included{margin-left:calc(clamp(115px,26cqw,200px) + 4px);font-size:14px}}
 .line:hover{background:#f8fbfb}.line:focus-visible{outline-offset:-4px}
 .line .info{display:grid;gap:4px;min-width:0}.info strong{font-size:16px;font-weight:650}.dates{font-size:13px;color:var(--muted)}
 @container (min-width:450px){.line .info{grid-template-columns:clamp(115px,26cqw,200px) auto;align-items:baseline}.line .dates{font-size:15px}}
 .tag{margin-left:auto;color:var(--fg);font-size:15px;font-weight:600;white-space:nowrap}
-.current strong:after{content:'今天';font-size:12px;font-weight:500;color:var(--green);margin-left:9px;vertical-align:1px}
 @media screen and (min-width:691px) and (min-height:501px), screen and (min-width:961px){
- .wrap:has(#calendar:not([hidden])){max-width:1080px}
- .legend{margin-top:22px}
+ html{scrollbar-gutter:stable}
+ .wrap{max-width:1080px}
+ .banner,.toolbar,#schedule,#warning{max-width:760px;margin-inline:auto}
+ .daybar .legend{padding:0;margin-right:auto}
+ .daybar .month-nav{margin-left:0}
+ .daybar #detail{font-size:14px;gap:6px}
  .month{border:1px solid var(--edge);border-radius:14px}
- .daybar{border-bottom:1px solid var(--edge);padding:6px 0;margin-bottom:16px}
+ #calendar .daybar{border-bottom:1px solid var(--edge);padding:8px 0;margin-bottom:16px}
 }
 .months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .month{padding:17px 18px 20px;scroll-margin-top:130px}.month h2{padding:0 4px 13px}.month h2 span{font-size:18px;letter-spacing:.025em}.month h2 small{max-width:75%;text-align:right;font-size:12px}
@@ -71,9 +74,7 @@
  select{font-size:16px}
 
  .banner{padding:calc(14px + env(safe-area-inset-top)) 0 6px}
- .intro{gap:4px 8px}
  .title{gap:6px}.brand{width:20px;height:22px}.title h1{font-size:16px}
- .eyebrow{font-size:13px;flex-wrap:wrap;gap:4px 6px}
  #count{margin:15px 0 5px;font-size:clamp(20px,5.6vw,24px);text-wrap:balance}
  #period{font-size:13px}
  .toolbar{top:env(safe-area-inset-top);box-shadow:0 calc(-1 * env(safe-area-inset-top)) var(--paper);gap:4px}
@@ -83,6 +84,7 @@
  .months{grid-template-columns:minmax(0,1fr)}
  .line{min-height:62px;padding:9px 1px;gap:6px}
  .line .info{gap:2px}
+ .included{padding-left:1px;min-height:38px}
  .dates{font-size:clamp(13px,3.6vw,15px);text-wrap:balance}
  .month:not(.active){display:none}
  .months{touch-action:pan-y pinch-zoom}
@@ -122,7 +124,7 @@
 @media print{
  @page{size:A4 portrait;margin:10mm}
  :root{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
- .wrap{width:100%}.eyebrow,#count,#period,.mode,.switcher button,.daybar,.yearbox .icon{display:none!important}
+ .wrap{width:100%}#count,#period,.mode,.switcher button,.daybar,.yearbox .icon{display:none!important}
  .banner,.toolbar{background:none;min-height:0;margin:0}.banner{float:left}.yearbox{margin-left:auto}.toolbar{padding-bottom:12px}.months{grid-template-columns:repeat(3,1fr);gap:8px}
  .month{padding:8px}.month h2{padding:0 0 5px}.month h2 span{font-size:14px}.month h2 small{font-size:10px}
  .grid{gap:2px}.grid button{height:23px;font-size:12px;border-radius:5px}.grid>span{padding:0;font-size:10px}.panel{break-inside:avoid}
@@ -138,7 +140,6 @@
  <section class="banner" aria-label="近期假期">
   <div class="caption">
    <header class="intro"><div class="title"><svg class="brand" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="4" width="34" height="31" rx="8" fill="#09776b"/><path d="M8 14h20M11 2v6M25 2v6" stroke="#fff" stroke-width="2.7" stroke-linecap="round"/><circle cx="18" cy="24" r="5.4" fill="#ffcd71"/></svg><h1>放假指南</h1></div>
-    <p class="eyebrow"><span id="today"></span><span id="occasion"></span></p>
    </header>
    <h2 id="count"></h2><p id="period"></p></div>
 
@@ -156,8 +157,9 @@
  <p id="warning" role="status" hidden></p>
  <section id="schedule" class="panel" aria-label="假期清单"></section>
  <section id="calendar" hidden aria-label="全年月历">
+  <div class="daybar">
   <div class="legend"><span data-kind="holiday"><i></i>法定节假日</span><span data-kind="school"><i></i>寒暑假</span><span data-kind="makeup"><i></i>调休上班</span><span data-kind="weekend"><i></i>周末</span></div>
-  <div class="daybar"><p id="detail" aria-live="polite"></p><div class="month-nav">
+  <p id="detail" aria-live="polite"></p><div class="month-nav">
     <button class="step" id="earlier" aria-label="上个月"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
     <label class="select-month"><span id="month-label">跳至月份</span><svg class="icon"><use href="#down"/></svg><select id="month" aria-label="跳至月份"></select></label>
     <button class="step" id="later" aria-label="下个月"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
@@ -203,49 +205,46 @@ function dateRange(p,y){
 }
 function label(p){return p.name+(p.provisional?'（暂定）':'');}
 function summary(){
-  const [y,m,d]=parts(today);
+  const y=currentYear;
   $('count').replaceChildren();
-  if(year!==currentYear){
-    $('today').textContent='';
-    $('occasion').textContent='';
-    $('count').textContent=year+' 年放假安排';
-    const totals=[];
-    if(national.includes(year)){
-      totals.push(periods.filter(p=>!p.school&&inYear(p,year)).length+' 段法定假期');
-      totals.push(makeup.filter(iso=>parts(iso)[0]===year).length+' 天调休上班');
-    }
-    if(!totals.length&&school.includes(year))totals.push('寒暑假');
-    $('period').textContent=totals.join(' · ');
-    return;
-  }
-  $('today').textContent=m+'月'+d+'日 周'+weekdays[weekday(today)];
-  const marks=onDay(today).map(p=>p.name);
-  if(makeup.includes(today))marks.push('调休上班');
-  $('occasion').textContent=marks.join(' · ');
-  const next=periods.find(p=>p.start>today);
+  const next=year===currentYear&&periods.find(p=>p.start>today);
+  $('period').hidden=!next;
   if(next){
     $('count').append('距'+next.name+'还有',el('b','',Math.round((time(next.start)-time(today))/86400000)),'天');
     $('period').textContent=dateRange(next,y)+(next.provisional?' · 暂定':'');
-  }else{
-    $('count').textContent='全年放假安排';
-    $('period').textContent='下一次假期尚未公布';
   }
+}
+// Only fold a holiday when the entire interval falls inside a school break.
+function groupedBreaks(y){
+  const groups=periods.filter(p=>inYear(p,y)).map(p=>({p,inside:[]}));
+  return groups.filter(({p})=>{
+    if(p.school)return true;
+    const parent=groups.find(({p:q})=>q.school&&q.start<=p.start&&q.end>=p.end);
+    if(!parent)return true;
+    parent.inside.push(p);
+    return false;
+  });
 }
 function renderList(){
   const list=$('schedule');
   list.replaceChildren();
   const first=dateKey(year,1,1);
-  for(const p of periods){
-    if(!inYear(p,year))continue;
-    const current=p.start<=today&&today<=p.end;
-    const row=el('button','line'+(current?' current':''));
+  for(const {p,inside} of groupedBreaks(year)){
+    const entry=el('div','entry');
+    const row=el('button','line');
     row.dataset.kind=p.school?'school':'holiday';
     const info=el('span','info');
     info.append(el('strong','',p.name),el('span','dates',dateRange(p,year)));
     row.append(info,el('span','tag',p.days+' 天'));
     row.title='在月历中查看'+p.name;
     row.onclick=()=>navigate(p.start<first?first:p.start);
-    list.append(row);
+    entry.append(row);
+    for(const child of inside){
+      const sub=el('button','included',child.name+' · '+dateRange(child,year));
+      sub.onclick=()=>navigate(child.start<first?first:child.start);
+      entry.append(sub);
+    }
+    list.append(entry);
   }
 }
 function describe(iso){
@@ -287,7 +286,10 @@ function selectDate(iso,jump){
   const cell=$('day-'+iso);
   $('months').querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');
   cell.setAttribute('aria-pressed','true');
-  $('detail').replaceChildren(el('strong','',dateText(iso,year)),el('span','',describe(iso).text));
+  const detail=$('detail');
+  detail.hidden=iso===today;
+  detail.replaceChildren();
+  if(!detail.hidden)detail.append(el('strong','',dateText(iso,year)),el('span','',describe(iso).text));
   selected=iso;
   const month=parts(iso)[1];
   $('months').querySelector('.active')?.classList.remove('active');
@@ -306,14 +308,14 @@ function selectDate(iso,jump){
   }
 }
 let year=currentYear,monthly=false,selected='';
-const listPositions=new Map();
+let listPosition=0;
 const mobile=matchMedia('(max-width:690px), (max-width:960px) and (max-height:500px)');
 function defaultDate(y){
   return today.startsWith(y+'-')?today:dateKey(y,parts(today)[1],1);
 }
 function navigate(target,push=true){
   const match=/^(\d{4})(?:-(months|\d{2}-\d{2}))?$/.exec(target);
-  if(!monthly&&!$('schedule').hidden&&$('schedule').childElementCount)listPositions.set(year,window.scrollY);
+  if(!monthly&&!$('schedule').hidden&&$('schedule').childElementCount)listPosition=window.scrollY;
   year=match&&years.includes(Number(match[1]))?Number(match[1]):currentYear;
   summary();
   monthly=!!match?.[2]||(!target&&mobile.matches);
@@ -332,7 +334,6 @@ function navigate(target,push=true){
     selectDate(iso||defaultDate(year),!!iso);
   }else{
     renderList();
-    if(mobile.matches)window.scrollTo(0,listPositions.get(year)||0);
   }
 }
 function chooseYear(y){
@@ -346,12 +347,18 @@ if(years.length===1){
 $('year').replaceChildren(...years.map(y=>new Option(y+' 年',y)));
 $('year').onchange=e=>chooseYear(Number(e.target.value));
 $('now').onclick=()=>monthly&&year===currentYear?selectDate(today,true):navigate(today);
-$('listing').onclick=()=>{if(monthly){navigate(String(year));if(!mobile.matches)window.scrollTo(0,0);}};
-$('monthly').onclick=()=>{
-  if(monthly)return;
-  navigate(year+'-months');
-  window.scrollTo(0,0);
-};
+function switchView(toMonth){
+  if(monthly===toMonth)return;
+  const top=window.scrollY;
+  const header=document.querySelector('.banner').offsetHeight;
+  document.querySelector('.wrap').style.minHeight='calc(100dvh + '+Math.min(top,header)+'px)';
+  navigate(toMonth?year+'-months':String(year));
+  // Keep the toolbar in place, even when the destination is shorter.
+  const offset=top<header?top:toMonth?header:Math.max(header,listPosition);
+  window.scrollTo(0,offset);
+}
+$('listing').onclick=()=>switchView(false);
+$('monthly').onclick=()=>switchView(true);
 $('month').append(new Option('跳至月份',''),...Array.from({length:12},(_,i)=>new Option(i+1+' 月',i+1)));
 $('month').onchange=e=>{if(e.target.value)selectDate(dateKey(year,Number(e.target.value),1),true);};
 function stepMonth(delta){
