@@ -36,10 +36,7 @@
 .panel h2{font-size:18px;padding:19px 24px 6px;display:flex;align-items:center;gap:10px;font-weight:700}
 .panel small{margin-left:auto;font-size:13px;font-weight:450;color:var(--muted)}
 .line{width:100%;gap:14px;position:relative;text-align:left;min-height:58px;padding:12px 4px}
-.entry+.entry{border-top:1px solid #edf0f0}
-.included{display:block;text-align:left;padding:0 4px 10px;font-size:13px;color:var(--muted);min-height:32px}
-.included:hover{color:var(--green);text-decoration:underline}
-@container (min-width:450px){.included{margin-left:calc(clamp(115px,26cqw,200px) + 4px);font-size:14px}}
+.line+.line{border-top:1px solid #edf0f0}
 .line:hover{background:#f8fbfb}.line:focus-visible{outline-offset:-4px}
 .line .info{display:grid;gap:4px;min-width:0}.info strong{font-size:16px;font-weight:650}.dates{font-size:13px;color:var(--muted)}
 @container (min-width:450px){.line .info{grid-template-columns:clamp(115px,26cqw,200px) auto;align-items:baseline}.line .dates{font-size:15px}}
@@ -84,7 +81,6 @@
  .months{grid-template-columns:minmax(0,1fr)}
  .line{min-height:62px;padding:9px 1px;gap:6px}
  .line .info{gap:2px}
- .included{padding-left:1px;min-height:38px}
  .dates{font-size:clamp(13px,3.6vw,15px);text-wrap:balance}
  .month:not(.active){display:none}
  .months{touch-action:pan-y pinch-zoom}
@@ -230,21 +226,15 @@ function renderList(){
   list.replaceChildren();
   const first=dateKey(year,1,1);
   for(const {p,inside} of groupedBreaks(year)){
-    const entry=el('div','entry');
+    const name=inside.length?p.name+'（'+inside.map(child=>child.name).join('、')+'）':p.name;
     const row=el('button','line');
     row.dataset.kind=p.school?'school':'holiday';
     const info=el('span','info');
-    info.append(el('strong','',p.name),el('span','dates',dateRange(p,year)));
+    info.append(el('strong','',name),el('span','dates',dateRange(p,year)));
     row.append(info,el('span','tag',p.days+' 天'));
     row.title='在月历中查看'+p.name;
     row.onclick=()=>navigate(p.start<first?first:p.start);
-    entry.append(row);
-    for(const child of inside){
-      const sub=el('button','included',child.name+' · '+dateRange(child,year));
-      sub.onclick=()=>navigate(child.start<first?first:child.start);
-      entry.append(sub);
-    }
-    list.append(entry);
+    list.append(row);
   }
 }
 function describe(iso){
