@@ -267,7 +267,6 @@ function renderList(){
     work.append(el('p','note','调休日期待公布。'));
   }
   if(!school.includes(year))vacations.append(el('p','note','寒暑假日期待公布。'));
-  if(spans.some(p=>p.provisional))vacations.append(el('p','note','暑假结束日期暂定。'));
   const side=el('div','stack');side.append(vacations,work);
   $('schedule').replaceChildren(holidays,side);
 }
