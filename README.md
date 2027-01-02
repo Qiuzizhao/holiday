@@ -11,7 +11,7 @@
 
 ## 本地运行
 
-直接打开 [docs/index.html](docs/index.html) 即可使用。样式、插画、交互和日期均内嵌在一个文件中，打开页面无需请求数据接口。也可以在项目目录运行本地服务器。
+直接打开 [docs/index.html](docs/index.html) 即可使用。样式、交互和日期均内嵌在网页中，图标和链接预览图保存在同目录的 PNG 文件里，打开页面无需请求数据接口。也可以在项目目录运行本地服务器。
 
 ```sh
 python3 -m http.server 8000 --directory docs --bind 127.0.0.1

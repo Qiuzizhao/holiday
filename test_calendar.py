@@ -1,4 +1,5 @@
 import copy
+import struct
 import unittest
 
 from sync_calendar import PAGE, extract, sanitize, update
@@ -17,8 +18,24 @@ class CalendarTests(unittest.TestCase):
         self.assertIn('beijingDate()', self.html)
         for text in ('清单', '月历', '寒暑假', '调休上班日'):
             self.assertIn(text, self.html)
-        for text in ('<footer', '国务院办公厅放假安排', '寒暑假日期适用于', '打印', '分享', 'navigator.clipboard', '义务教育阶段', '<script src=', 'fetch(', '__CALENDAR_DATES__', 'https://', '/api/'):
+        for text in ('<footer', '国务院办公厅放假安排', '寒暑假日期适用于', '打印', '分享', 'navigator.clipboard', '义务教育阶段', '<script src=', 'fetch(', '__CALENDAR_DATES__', '/api/'):
             self.assertNotIn(text, self.html)
+
+    def test_link_preview(self):
+        base = 'https://qiuzizhao.github.io/holiday/'
+        self.assertIn(f'property="og:url" content="{base}"', self.html)
+        self.assertIn(f'property="og:image" content="{base}share.png"', self.html)
+        self.assertIn('property="og:title" content="加班指南"', self.html)
+        self.assertIn('rel="apple-touch-icon"', self.html)
+        self.assertIn("img-src 'self'", self.html)
+        for name, size in [('share', 1024), ('apple-touch-icon', 180), ('favicon', 32)]:
+            self.assertIn(f'./{name}.png', self.html)
+            data = PAGE.with_name(name + '.png').read_bytes()
+            self.assertEqual(data[:8], bytes.fromhex('89504e470d0a1a0a'))
+            self.assertEqual(struct.unpack('>II', data[16:24]), (size, size))
+        for url in (base + 'share.png', base):
+            self.html = self.html.replace('"' + url + '"', '""')
+        self.assertNotIn('https://', self.html)
 
     def test_exclude_2026_on_sync(self):
         self.assertNotIn('2026', self.html)

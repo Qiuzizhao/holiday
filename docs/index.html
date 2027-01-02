@@ -2,19 +2,30 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>加班指南</title>
 <meta name="description" content="查深圳小学、初中的寒暑假、法定节假日和调休上班日。">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='3' width='30' height='28' rx='7' fill='%23087a70'/%3E%3Cpath stroke='white' stroke-width='2.5' d='M7 12h18M10 1v6M22 1v6'/%3E%3Ccircle fill='%23ffcf76' cx='17' cy='21' r='5'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="image_src" href="https://qiuzizhao.github.io/holiday/share.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="加班指南">
+<meta property="og:description" content="离下次放假还有几天？查看深圳中小学寒暑假、节假日和调休安排。">
+<meta property="og:url" content="https://qiuzizhao.github.io/holiday/">
+<meta property="og:image" content="https://qiuzizhao.github.io/holiday/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="加班指南日历图标">
 <style>
 :root{--toolbar:60px;--ink:#162f37;--muted:#5b7078;--edge:#e1e8e8;--green:#087367;--paper:#ffffff;--base:#fff;font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
 *{box-sizing:border-box}body,h1,h2,p{margin:0}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}button{border:0;background:none;padding:0}button:disabled{color:#b6c4c7;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #419cdb;outline-offset:2px}
 [hidden]{display:none!important}.wrap{padding-bottom:16px;max-width:760px;width:92%;margin:auto}svg.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .flex,.tag,.intro,.title,.mode,.switcher,.daybar,.legend,.line,.yearbox{display:flex;align-items:center}
-.intro{justify-content:center}.title{gap:8px}.brand{width:26px;height:28px}.title h1{font-size:19px;letter-spacing:.02em;font-weight:700}
+.intro{justify-content:center}.title{gap:8px}.brand{width:26px;height:26px;border-radius:24%}.title h1{font-size:19px;letter-spacing:.02em;font-weight:700}
 .switcher button:not(:disabled):hover,.yearbox:not(.single):hover,.select-month:hover{background:#e3f2ee;color:var(--green)}
 .banner{padding:30px 0 22px;text-align:center}
 #count{margin:18px 0 9px;font-size:30px;line-height:1.25;font-weight:620;letter-spacing:.015em}
@@ -71,7 +82,7 @@
  select{font-size:16px}
 
  .banner{padding:calc(14px + env(safe-area-inset-top)) 0 6px}
- .title{gap:6px}.brand{width:20px;height:22px}.title h1{font-size:16px}
+ .title{gap:6px}.brand{width:20px;height:20px}.title h1{font-size:16px}
  #count{margin:15px 0 5px;font-size:clamp(20px,5.6vw,24px);text-wrap:balance}
  #period{font-size:13px}
  .toolbar{top:env(safe-area-inset-top);box-shadow:0 calc(-1 * env(safe-area-inset-top)) var(--paper);gap:4px}
@@ -135,7 +146,7 @@
 <main class="wrap">
  <section class="banner" aria-label="近期假期">
   <div class="caption">
-   <header class="intro"><div class="title"><svg class="brand" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="4" width="34" height="31" rx="8" fill="#09776b"/><path d="M8 14h20M11 2v6M25 2v6" stroke="#fff" stroke-width="2.7" stroke-linecap="round"/><circle cx="18" cy="24" r="5.4" fill="#ffcd71"/></svg><h1>加班指南</h1></div>
+   <header class="intro"><div class="title"><img class="brand" src="./share.png" width="26" height="26" alt=""><h1>加班指南</h1></div>
    </header>
    <h2 id="count"></h2><p id="period"></p></div>
 
